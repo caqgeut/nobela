@@ -75,9 +75,8 @@
     /* --- КНОПКИ И МОНЕТЫ В ПРАВОМ ВЕРХНЕМ УГЛУ --- */
     .top-right-controls { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 220; }
     
-    /* Счетчик монет (глобальный) */
     .global-coins {
-        position: fixed; top: 20px; right: 95px; /* Левее кнопок */
+        position: fixed; top: 20px; right: 95px; 
         display: flex; align-items: center; gap: 8px;
         background: var(--card-bg); border: 1px solid var(--card-border);
         padding: 8px 16px; border-radius: 20px;
@@ -117,7 +116,7 @@
     body.logged-in .user-avatar-container { display: block; }
     body.logged-in .account-toggle { border: 2px solid var(--logo-c1); }
 
-    /* --- БОКОВАЯ ПАНЕЛЬ (ПОДНЯТ Z-INDEX ВЫШЕ ВСЕХ ОКОН) --- */
+    /* --- БОКОВАЯ ПАНЕЛЬ --- */
     .hover-zone { position: fixed; top: 0; left: 0; width: 20px; height: 100vh; z-index: 200; }
     .side-panel {
         position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
@@ -138,12 +137,36 @@
     .panel-menu li a:hover, .settings-toggle:hover { background-color: var(--panel-hover); }
     .panel-menu li a svg, .settings-toggle svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    /* Нижняя часть боковой панели */
     .panel-bottom-menu {
         margin-top: auto;
         display: flex; flex-direction: column; gap: 5px;
         border-top: 1px solid var(--panel-border);
         padding-top: 15px;
+    }
+
+    /* Мобильное меню (скрыто на ПК) */
+    .mobile-menu-btn {
+        display: none;
+        position: fixed; top: 20px; left: 20px;
+        width: 50px; height: 50px; border-radius: 50%;
+        background: var(--card-bg); border: 1px solid var(--card-border);
+        z-index: 204; cursor: pointer;
+        align-items: center; justify-content: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .mobile-menu-btn svg { width: 24px; height: 24px; stroke: var(--text-color); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    
+    .mobile-overlay {
+        display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+        z-index: 205; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .close-panel-btn {
+        display: none; position: absolute; top: 20px; right: 20px;
+        background: transparent; border: none; color: var(--panel-text);
+        font-size: 28px; cursor: pointer; z-index: 220;
     }
 
     /* =========================================
@@ -248,18 +271,10 @@
     .primary-btn:hover { opacity: 0.9; transform: scale(1.02); }
     .primary-btn:active { transform: scale(0.98); }
 
-    @media (max-width: 600px) {
-        .inputs-row { flex-direction: column; gap: 5px; }
-        .equals-sign { transform: rotate(90deg); padding: 5px 0; font-size: 24px; }
-        .shop-widget { padding: 25px; }
-        .global-coins { right: 90px; padding: 6px 12px; font-size: 14px; }
-    }
-
     /* --- ОВЕРЛЕИ И ОСТАЛЬНЫЕ ЭЛЕМЕНТЫ --- */
     .page-overlay {
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--bg-color);
-        z-index: 100; /* Ниже боковой панели (210) */
-        opacity: 0; pointer-events: none;
+        z-index: 100; opacity: 0; pointer-events: none;
         transition: opacity 0.4s ease, transform 0.4s ease, background-color 0.4s ease; transform: translateY(20px);
         display: flex; align-items: center; justify-content: center;
     }
@@ -387,9 +402,6 @@
        ========================================= */
     .gifts-container { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; max-width: 900px; }
     .gifts-header { text-align: center; position: relative; width: 100%; }
-    .coins-balance { font-size: 20px; font-weight: bold; color: var(--text-color); margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: var(--card-bg); padding: 8px 20px; border-radius: 20px; border: 1px solid var(--card-border); }
-    .coin-icon { width: 24px; height: 24px; background: gold; border-radius: 50%; display: inline-block; box-shadow: 0 0 10px gold; }
-    
     .gifts-grid { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
     
     .gift-card {
@@ -401,46 +413,98 @@
     }
     .gift-card:hover:not(.disabled) { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); border-color: var(--logo-c1); }
     .gift-card.disabled { cursor: not-allowed; opacity: 0.6; filter: grayscale(0.8); }
-    
-    .gift-icon {
-        font-size: 80px; transition: transform 0.3s ease;
-        text-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    }
+    .gift-icon { font-size: 80px; transition: transform 0.3s ease; text-shadow: 0 10px 20px rgba(0,0,0,0.2); }
     .gift-card:hover:not(.disabled) .gift-icon { transform: scale(1.1) rotate(5deg); }
-    
     .gift-title { font-size: 18px; font-weight: bold; color: var(--text-color); }
     .gift-reward-text { font-size: 14px; opacity: 0.7; }
     .gift-timer { font-size: 16px; font-weight: bold; color: #ff4d4d; display: none; }
     
     .gift-card.opening .gift-icon { animation: shakeGift 0.5s ease infinite; }
-    @keyframes shakeGift {
-        0% { transform: rotate(0deg) scale(1); }
-        25% { transform: rotate(-10deg) scale(1.1); }
-        50% { transform: rotate(10deg) scale(1.1); }
-        75% { transform: rotate(-10deg) scale(1.1); }
-        100% { transform: rotate(0deg) scale(1); }
-    }
+    @keyframes shakeGift { 0% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-10deg) scale(1.1); } 50% { transform: rotate(10deg) scale(1.1); } 75% { transform: rotate(-10deg) scale(1.1); } 100% { transform: rotate(0deg) scale(1); } }
     
     /* Модальное окно награды */
-    .reward-modal {
-        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-        background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
-        z-index: 310; display: flex; align-items: center; justify-content: center;
-        opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-    }
+    .reward-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 310; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
     .reward-modal.open { opacity: 1; pointer-events: auto; }
-    .reward-content {
-        background: var(--card-bg); padding: 40px; border-radius: 24px;
-        text-align: center; width: 90%; max-width: 350px;
-        transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        border: 2px solid var(--logo-c1); box-shadow: 0 0 40px var(--logo-c1);
-    }
+    .reward-content { background: var(--card-bg); padding: 40px; border-radius: 24px; text-align: center; width: 90%; max-width: 350px; transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid var(--logo-c1); box-shadow: 0 0 40px var(--logo-c1); }
     .reward-modal.open .reward-content { transform: scale(1); }
     .reward-title { font-size: 24px; font-weight: bold; margin-bottom: 20px; color: var(--text-color); }
     .reward-coins { font-size: 48px; font-weight: bold; color: gold; text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+    /* =========================================
+       МЕДИА-ЗАПРОСЫ (АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ)
+       ========================================= */
+    
+    /* Планшеты */
+    @media (max-width: 1024px) {
+        .settings-page { padding: 100px 20px 40px 20px; }
+        .shop-widget { max-width: 90%; }
+    }
+
+    /* Мобильные телефоны и небольшие планшеты */
+    @media (max-width: 768px) {
+        .logo-wrap { left: 80px; }
+        .logo { font-size: 32px; }
+        .mobile-menu-btn { display: flex; }
+        .hover-zone { display: none; }
+        .side-panel { width: 80vw; max-width: 320px; }
+        .mobile-overlay.open { display: block; }
+        .close-panel-btn { display: block; }
+
+        .top-right-controls { top: 15px; right: 15px; gap: 8px; }
+        .control-btn { width: 50px; height: 50px; }
+        .control-btn svg { width: 24px; height: 24px; }
+        .global-coins { top: 15px; right: 75px; padding: 6px 12px; font-size: 14px; }
+
+        .shop-widget { padding: 20px; }
+        .shop-title { font-size: 24px; }
+        .inputs-row { flex-direction: column; gap: 10px; }
+        .input-container { width: 100%; }
+        .equals-sign { padding: 0; transform: rotate(90deg); font-size: 20px; margin: 5px 0; }
+        .price-info { justify-content: center; }
+
+        .settings-page { padding: 100px 20px 40px 20px; }
+        .themes-grid { flex-direction: column; }
+        .theme-card { width: 100%; justify-content: center; }
+        
+        .support-box { padding: 20px; }
+        .support-header { flex-direction: column; text-align: center; }
+        .support-question { text-align: center; font-size: 18px; }
+        
+        .gifts-grid { flex-direction: column; align-items: center; }
+        .gift-card { width: 100%; max-width: 300px; height: auto; padding: 20px; }
+        
+        .login-box { padding: 25px; }
+    }
+
+    /* Маленькие телефоны */
+    @media (max-width: 480px) {
+        .logo-wrap { left: 75px; top: 25px; }
+        .logo { font-size: 26px; }
+        .mobile-menu-btn { top: 15px; left: 15px; width: 45px; height: 45px; }
+        .top-right-controls { top: 15px; right: 15px; gap: 5px; }
+        .control-btn { width: 45px; height: 45px; }
+        .control-btn svg { width: 20px; height: 20px; }
+        .global-coins { top: 15px; right: 65px; padding: 5px 10px; font-size: 13px; }
+        
+        .shop-widget { padding: 15px; }
+        .shop-subtitle { font-size: 12px; margin-bottom: 20px; }
+        .input-box { padding: 6px 10px; }
+        .input-box input { font-size: 16px; }
+        .currency-select { font-size: 14px; }
+        .settings-title { font-size: 24px; }
+        .primary-btn { padding: 15px; font-size: 16px; }
+    }
 </style>
 </head>
 <body class="theme-standart">
+
+    <!-- Мобильное меню (бургер) -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <!-- Оверлей для мобильного меню -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
 
     <!-- Логотип -->
     <div class="logo-wrap" id="logoClick"><div class="logo">NOBELA</div></div>
@@ -477,12 +541,13 @@
         </button>
     </div>
 
-    <!-- Зона панели -->
+    <!-- Зона панели (скрыта на мобильных) -->
     <div class="hover-zone" id="hoverZone"></div>
     <div class="screen-dimmer" id="screenDimmer"></div>
 
     <!-- Боковая панель -->
     <aside class="side-panel" id="sidePanel">
+        <button class="close-panel-btn" id="closePanelBtn">&times;</button>
         <div class="panel-header">Menu</div>
         <ul class="panel-menu">
             <li><a href="#"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a></li>
@@ -495,7 +560,6 @@
             </li>
         </ul>
 
-        <!-- КНОПКИ ВНИЗУ -->
         <div class="panel-bottom-menu">
             <button class="settings-toggle" id="openGifts">
                 <svg viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
@@ -695,7 +759,7 @@
         localStorage.setItem('theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
     });
 
-    // --- БОКОВАЯ ПАНЕЛЬ ---
+    // --- БОКОВАЯ ПАНЕЛЬ (Десктоп) ---
     const hoverZone = document.getElementById('hoverZone');
     const sidePanel = document.getElementById('sidePanel');
     let closeTimer;
@@ -705,6 +769,24 @@
     sidePanel.addEventListener('mouseenter', openPanel);
     hoverZone.addEventListener('mouseleave', scheduleClose);
     sidePanel.addEventListener('mouseleave', scheduleClose);
+
+    // --- МОБИЛЬНОЕ МЕНЮ ---
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const closePanelBtn = document.getElementById('closePanelBtn');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        sidePanel.classList.add('open');
+        mobileOverlay.classList.add('open');
+    });
+    
+    function closeMobileMenu() {
+        sidePanel.classList.remove('open');
+        mobileOverlay.classList.remove('open');
+    }
+
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+    closePanelBtn.addEventListener('click', closeMobileMenu);
 
     // --- УПРАВЛЕНИЕ СТРАНИЦАМИ ---
     const settingsPage = document.getElementById('settingsPage');
@@ -731,7 +813,7 @@
         giftsPage.classList.remove('open');
     }
 
-    openSettings.addEventListener('click', () => { closeAllPages(); settingsPage.classList.add('open'); sidePanel.classList.remove('open'); });
+    openSettings.addEventListener('click', () => { closeAllPages(); settingsPage.classList.add('open'); closeMobileMenu(); });
     logoClick.addEventListener('click', closeAllPages);
 
     // --- ВЫБОР ТЕМЫ ---
@@ -882,13 +964,13 @@
             if (acc) {
                 container.innerHTML = acc.avatar;
                 document.body.classList.add('logged-in');
-                loadUserData(); // Обновляем монеты при смене аккаунта
+                loadUserData();
                 return;
             }
         }
         container.innerHTML = '';
         document.body.classList.remove('logged-in');
-        coins = 0; // Сбрасываем монеты, если вышли
+        coins = 0;
         updateCoinsDisplay();
     }
 
@@ -929,7 +1011,7 @@
             document.getElementById('loginForm').reset();
             document.getElementById('loginError').classList.remove('show');
         }
-        sidePanel.classList.remove('open');
+        closeMobileMenu();
     });
 
     const loginForm = document.getElementById('loginForm');
@@ -1014,7 +1096,7 @@
         }
         document.getElementById('supportText').value = '';
         supportPage.classList.add('open');
-        sidePanel.classList.remove('open');
+        closeMobileMenu();
     });
 
     document.getElementById('submitSupportBtn').addEventListener('click', () => {
@@ -1090,13 +1172,13 @@
         closeAllPages();
         if (!activeAccountId) {
             loginPage.classList.add('open');
-            sidePanel.classList.remove('open');
+            closeMobileMenu();
             return;
         }
         loadUserData();
         updateTimers();
         giftsPage.classList.add('open');
-        sidePanel.classList.remove('open');
+        closeMobileMenu();
     });
 
     // Открытие подарков по клику на глобальные монеты
@@ -1155,7 +1237,7 @@
     });
 
     // ИНИЦИАЛИЗАЦИЯ
-    updateMainAvatar(); // Загружает аватар и монеты при старте
+    updateMainAvatar();
 </script>
 
 </body>
