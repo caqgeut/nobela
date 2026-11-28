@@ -114,7 +114,7 @@
     body.dark-theme .theme-toggle .icon-moon { display: block; }
 
     .user-avatar-container { display: none; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
-    .user-avatar-container svg { width: 100%; height: 100%; object-fit: cover; }
+    .user-avatar-container svg, .user-avatar-container img { width: 100%; height: 100%; object-fit: cover; }
     body.logged-in .anon-icon { display: none; }
     body.logged-in .user-avatar-container { display: block; }
     body.logged-in .account-toggle { border: 2px solid var(--logo-c1); }
@@ -269,7 +269,30 @@
         color: white; font-size: 18px; font-weight: bold; cursor: pointer;
         transition: opacity 0.3s ease, transform 0.2s ease, --logo-c1 0.6s ease, --logo-c2 0.6s ease;
     }
+    .primary-btn:hover { opacity: 0.92; }
     .primary-btn:active { transform: scale(0.98); }
+
+    /* Нажимной текст (для ссылок и Log Out from all accounts) */
+    .text-link-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-color);
+        opacity: 0.6;
+        font-size: 14px;
+        font-family: inherit;
+        cursor: pointer;
+        padding: 6px;
+        transition: opacity 0.2s ease, color 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .text-link-btn:hover {
+        opacity: 1;
+        text-decoration: underline;
+    }
+    .text-link-btn.danger:hover {
+        color: #ff4d4d;
+    }
 
     /* --- ОВЕРЛЕИ И ОСТАЛЬНЫЕ ЭЛЕМЕНТЫ --- */
     .page-overlay {
@@ -314,24 +337,99 @@
     .screen-dimmer.active { opacity: 1; }
 
     /* Формы (Login, Sign-up, Switcher) */
-    .login-box, .switcher-box { width: 100%; max-width: 400px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transform: translateY(20px); transition: transform 0.4s ease; }
+    .login-box, .switcher-box { width: 100%; max-width: 440px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transform: translateY(20px); transition: transform 0.4s ease; }
     .login-page.open .login-box, .signup-page.open .login-box, .switcher-page.open .switcher-box { transform: translateY(0); }
-    .login-title { font-size: 28px; font-weight: bold; text-align: center; margin-bottom: 30px; background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; transition: --logo-c1 0.6s ease, --logo-c2 0.6s ease; }
+    .login-title { font-size: 28px; font-weight: bold; text-align: center; margin-bottom: 25px; background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; transition: --logo-c1 0.6s ease, --logo-c2 0.6s ease; }
     .input-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
     .input-group input { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-color); font-size: 16px; outline: none; font-family: inherit; transition: border-color 0.3s ease; }
     .input-group input:focus { border-color: var(--logo-c1); }
     .error-msg { color: #ff4d4d; font-size: 13px; text-align: center; margin-top: 15px; display: none; font-weight: 500; }
     .error-msg.show { display: block; }
 
+    /* Стили списка аккаунтов (широкие и низкие кнопки) */
+    .accounts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+        max-height: 240px;
+        overflow-y: auto;
+    }
+    .account-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+        border-radius: 12px;
+        background: var(--bg-color);
+        border: 1px solid var(--card-border);
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+    .account-item:hover {
+        border-color: var(--logo-c1);
+        background: var(--panel-hover);
+    }
+    .account-item:active {
+        transform: scale(0.99);
+    }
+    .account-item.active {
+        border-color: var(--logo-c1);
+        box-shadow: 0 2px 10px rgba(138, 43, 226, 0.15);
+    }
+    .account-avatar-small {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .account-avatar-small svg, .account-avatar-small img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .account-name-wrap {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-grow: 1;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .account-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+    .account-id-badge {
+        font-size: 13px;
+        opacity: 0.55;
+        color: var(--text-color);
+    }
+    .account-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+
     /* Чекбоксы для Sign-up */
     .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; text-align: left; }
     .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--logo-c1); }
     .checkbox-group label { font-size: 13px; opacity: 0.8; cursor: pointer; }
 
-    /* Profile Page */
+    /* Profile Page - СДЕЛАН ШИРЕ (max-width: 800px) */
     .profile-page { flex-direction: column; padding: 100px 20px 40px 20px; display: block; overflow-y: auto; }
-    .profile-box { width: 100%; max-width: 600px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(20px); }
-    .profile-header { display: flex; align-items: center; gap: 25px; margin-bottom: 30px; }
+    .profile-box { width: 100%; max-width: 800px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 45px 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(20px); }
+    .profile-header { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; }
     .profile-avatar-wrap { position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 3px solid var(--logo-c1); flex-shrink: 0; }
     .profile-avatar-wrap:hover .avatar-overlay { opacity: 1; }
     .profile-avatar { width: 100%; height: 100%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; }
@@ -339,18 +437,26 @@
     .avatar-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
     .avatar-overlay svg { width: 40px; height: 40px; stroke: white; fill: none; }
     .profile-info { flex-grow: 1; }
-    .profile-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .profile-nick { font-size: 28px; font-weight: bold; color: var(--text-color); }
+    .profile-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .profile-nick { font-size: 30px; font-weight: bold; color: var(--text-color); }
     .profile-id { font-size: 16px; opacity: 0.5; margin-top: 5px; }
     .edit-nick-btn { background: var(--bg-color); border: 1px solid var(--card-border); border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 5px; color: var(--text-color); }
     .edit-nick-btn:hover { border-color: var(--logo-c1); }
     .edit-nick-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
     .profile-divider { width: 100%; height: 1px; background: var(--card-border); margin-bottom: 25px; }
     .profile-stats { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
-    .stat-row { display: flex; justify-content: space-between; font-size: 16px; padding: 10px 0; border-bottom: 1px dashed var(--card-border); }
+    .stat-row { display: flex; justify-content: space-between; font-size: 16px; padding: 12px 0; border-bottom: 1px dashed var(--card-border); }
     .stat-row span:first-child { opacity: 0.7; }
     .stat-row span:last-child { font-weight: bold; color: var(--logo-c1); }
     .logout-profile-btn { background: #ff4d4d; margin-top: 10px; }
+
+    /* Confirm Page */
+    .confirm-container { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 360px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); backdrop-filter: blur(20px); }
+    .avatar-circle { width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 3px solid var(--logo-c1); background: var(--bg-color); }
+    .avatar-circle svg, .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .confirm-login-btn { width: 100%; padding: 16px; border-radius: 16px; border: none; background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); color: white; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .switch-account-btn { background: transparent; border: none; color: var(--text-color); opacity: 0.6; font-size: 13px; cursor: pointer; text-decoration: underline; }
+    .switch-account-btn:hover { opacity: 1; }
 
     /* Friends Page */
     .friends-page { flex-direction: column; display: block; padding: 100px 20px 40px 20px; overflow-y: auto; }
@@ -429,7 +535,8 @@
         .settings-page { padding: 100px 20px 40px 20px; }
         .shop-widget { max-width: 90%; }
         .gifts-grid { gap: 15px; }
-        .profile-box, .friends-box { max-width: 90%; }
+        .profile-box { max-width: 92%; }
+        .friends-box { max-width: 90%; }
     }
 
     @media (max-width: 768px) {
@@ -462,7 +569,7 @@
         .themes-grid { flex-direction: column; gap: 10px; }
         .theme-card { width: 100%; min-width: unset; padding: 18px 20px; }
         
-        .profile-box, .friends-box { padding: 20px; margin: 0 15px; }
+        .profile-box, .friends-box { padding: 25px 20px; margin: 0 auto; max-width: 100%; }
         .profile-header { flex-direction: column; text-align: center; gap: 15px; }
         .profile-name-row { justify-content: center; }
         .profile-nick { font-size: 22px; }
@@ -619,7 +726,7 @@
         </div>
     </div>
 
-    <!-- СТРАНИЦА ПРОФИЛЯ -->
+    <!-- СТРАНИЦА ПРОФИЛЯ (ШИРОКИЙ GUI) -->
     <div class="page-overlay profile-page" id="profilePage">
         <div class="profile-box">
             <div class="profile-header">
@@ -684,7 +791,9 @@
                 <button type="submit" class="primary-btn">Create</button>
                 <div class="error-msg" id="signupError"></div>
             </form>
-            <button class="switch-account-btn" id="goToLoginBtn" style="margin-top:20px; width:100%; text-align:center;">Already have an account? Log In</button>
+            <div style="text-align: center; margin-top: 15px;">
+                <button class="text-link-btn" id="goToLoginBtn">Already have an account? Log In</button>
+            </div>
         </div>
     </div>
 
@@ -776,7 +885,9 @@
                 <button type="submit" class="primary-btn">Log-In</button>
                 <div class="error-msg" id="loginError">Incorrect login or password</div>
             </form>
-            <button class="switch-account-btn" id="goToSignupBtn" style="margin-top:20px; width:100%; text-align:center;">Don't have an account? Sign Up</button>
+            <div style="text-align: center; margin-top: 15px;">
+                <button class="text-link-btn" id="goToSignupBtn">Don't have an account? Sign Up</button>
+            </div>
         </div>
     </div>
 
@@ -789,15 +900,15 @@
         </div>
     </div>
 
-    <!-- Свитчер -->
+    <!-- Свитчер аккаунтов -->
     <div class="page-overlay switcher-page" id="switcherPage">
         <div class="switcher-box">
             <div class="login-title">Accounts</div>
             <div class="accounts-list" id="accountsList"></div>
             <div class="account-actions">
                 <button class="primary-btn" id="switcherLoginBtn">Log-In</button>
-                <button class="secondary-btn" id="addAccountBtn">+ Sign Up</button>
-                <button class="switch-account-btn" id="logoutBtn" style="margin-top: 15px; text-align: center;">Log Out from all accounts</button>
+                <button class="primary-btn" id="addAccountBtn">Sign-Up</button>
+                <button class="text-link-btn danger" id="logoutBtn" style="margin-top: 6px;">Log out from all accounts</button>
             </div>
         </div>
     </div>
@@ -1054,21 +1165,26 @@
         updateCoinsDisplay();
     }
 
+    // Рендер списка аккаунтов в стиле широких и низких кнопок: [Круглый аватар] Ник (ID: ...)
     function renderAccountsList() {
         const list = document.getElementById('accountsList');
         list.innerHTML = '';
         if (savedAccounts.length === 0) {
-            list.innerHTML = '<div style="text-align:center; opacity:0.5; padding: 20px 0;">No saved accounts</div>';
+            list.innerHTML = '<div style="text-align:center; opacity:0.5; padding: 15px 0;">No saved accounts</div>';
             return;
         }
         savedAccounts.forEach(acc => {
             const isActive = acc.id === activeAccountId;
-            const item = document.createElement('div');
+            const item = document.createElement('button');
+            item.type = 'button';
             item.className = `account-item ${isActive ? 'active' : ''}`;
             item.innerHTML = `
                 <div class="account-avatar-small">${acc.avatar}</div>
-                <span class="account-name">${acc.name}</span>
-                ${isActive ? '<span style="color: var(--logo-c1); font-weight: bold;">✓</span>' : ''}
+                <div class="account-name-wrap">
+                    <span class="account-name">${acc.name}</span>
+                    <span class="account-id-badge">(ID: ${acc.id})</span>
+                </div>
+                ${isActive ? '<span style="color: var(--logo-c1); font-weight: bold; font-size: 16px;">✓</span>' : ''}
             `;
             item.addEventListener('click', () => {
                 activeAccountId = acc.id;
@@ -1083,7 +1199,7 @@
 
     document.getElementById('accountToggle').addEventListener('click', () => {
         closeAllPages();
-        if (activeAccountId) {
+        if (activeAccountId || savedAccounts.length > 0) {
             renderAccountsList();
             pages.switcher.classList.add('open');
         } else {
@@ -1099,13 +1215,11 @@
         const username = document.getElementById('usernameInput').value.trim();
         const password = document.getElementById('passwordInput').value.trim();
 
-        // Поиск аккаунта
         const existingAcc = savedAccounts.find(a => a.name.toLowerCase() === username.toLowerCase());
         
-        // Если пароль верный для существующего или тестовые данные
         if ((existingAcc && existingAcc.password === password) || (username === "admin" && password === "123") || (username === "test" && password === "123")) {
             tempAccountForConfirmation = existingAcc || {
-                id: username,
+                id: username === "admin" ? "1" : (username === "test" ? "2" : "ID" + Math.floor(Math.random() * 100000)),
                 name: username,
                 avatar: AVATARS[username] || AVATARS['admin'],
                 password: password
@@ -1176,7 +1290,7 @@
             id: newId,
             name: nick,
             password: pass,
-            avatar: AVATARS['admin'] // Стандартный аватар
+            avatar: AVATARS['admin']
         };
 
         savedAccounts.push(newAccount);
@@ -1231,24 +1345,20 @@
         let totalRobux = parseInt(localStorage.getItem(`robux_${activeAccountId}`)) || 0;
         document.getElementById('statRobux').textContent = totalRobux;
 
-        // Тема
         let themeName = "Standart";
         if (document.body.classList.contains('theme-gold')) themeName = "Gold";
         if (document.body.classList.contains('theme-blue')) themeName = "Blue";
         document.getElementById('statTheme').textContent = themeName;
 
-        // Время
         const timeMs = Date.now() - parseInt(firstVisit);
         const mins = Math.floor(timeMs / 60000);
         const hrs = Math.floor(mins / 60);
         document.getElementById('statTime').textContent = `${hrs}h ${mins % 60}m`;
 
-        // Друзья
-        const friendsCount = 5; // Демо данные
+        const friendsCount = 5;
         document.getElementById('statFriends').textContent = friendsCount;
     }
 
-    // Изменение аватара
     document.getElementById('profileAvatarWrap').addEventListener('click', () => {
         document.getElementById('avatarUpload').click();
     });
@@ -1271,7 +1381,6 @@
         }
     });
 
-    // Изменение ника
     document.getElementById('editNickBtn').addEventListener('click', () => {
         const acc = savedAccounts.find(a => a.id === activeAccountId);
         if (!acc) return;
@@ -1328,10 +1437,9 @@
                 `;
                 container.appendChild(el);
             });
-        }, 1500); // 1.5 сек загрузка
+        }, 1500);
     }
 
-    // Поиск друзей
     document.getElementById('friendSearch').addEventListener('input', (e) => {
         const val = e.target.value.toLowerCase();
         document.querySelectorAll('.friend-item').forEach(item => {
@@ -1450,13 +1558,17 @@
         }
     });
 
-    // Выход из аккаунтов (Свитчер)
+    // Выход из всех аккаунтов (Свитчер)
     document.getElementById('logoutBtn').addEventListener('click', () => {
         activeAccountId = null;
+        savedAccounts = [];
         localStorage.removeItem('activeAccountId');
+        localStorage.removeItem('savedAccounts');
         updateMainAvatar();
         pages.switcher.classList.remove('open');
+        pages.login.classList.add('open');
     });
+    
     document.getElementById('switcherLoginBtn').addEventListener('click', () => {
         pages.switcher.classList.remove('open');
         pages.login.classList.add('open');
