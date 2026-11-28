@@ -12,12 +12,12 @@
         margin: 0; padding: 0; box-sizing: border-box;
         transition: background-color 0.4s ease, color 0.4s ease;
         user-select: none; -webkit-user-select: none;
-        -webkit-tap-highlight-color: transparent; /* Убираем синюю вспышку при тапе */
-        touch-action: manipulation; /* Убираем двойной зум */
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
     }
     input, select, textarea { 
         user-select: text; -webkit-user-select: text; 
-        font-size: 16px !important; /* Предотвращает зум на iOS при фокусе */
+        font-size: 16px !important; 
     }
 
     :root {
@@ -54,7 +54,7 @@
         background: var(--bg-color); color: var(--text-color); overflow-x: hidden;
         position: relative;
     }
-    body.panel-open { overflow: hidden; } /* Блокируем скролл при открытом меню */
+    body.panel-open { overflow: hidden; }
 
     /* =========================================
        ЛОГОТИП
@@ -79,7 +79,7 @@
     }
     @keyframes glowShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
-    /* --- КНОПКИ И МОНЕТЫ В ПРАВОМ ВЕРХНЕМ УГЛУ --- */
+    /* --- КНОПКИ В ПРАВОМ ВЕРХНЕМ УГЛУ --- */
     .top-right-controls { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 220; }
     
     .global-coins {
@@ -128,13 +128,13 @@
         z-index: 210; transform: translateX(-100%);
         transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s ease, border-color 0.4s ease;
         display: flex; flex-direction: column; padding: 80px 20px 20px 20px; 
-        overflow-y: auto; -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+        overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .side-panel.open { transform: translateX(0); }
     .panel-header { font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; color: var(--panel-text); opacity: 0.5; margin-bottom: 20px; padding-left: 10px; }
     .panel-menu { list-style: none; display: flex; flex-direction: column; gap: 5px; flex-grow: 1; }
     .panel-menu li a, .settings-toggle {
-        display: flex; align-items: center; gap: 12px; padding: 16px 18px; /* Увеличены для пальцев */
+        display: flex; align-items: center; gap: 12px; padding: 16px 18px;
         border-radius: 12px; text-decoration: none;
         color: var(--panel-text); font-size: 16px; font-weight: 500; background: transparent; border: none; cursor: pointer;
         width: 100%; text-align: left; font-family: inherit; transition: background-color 0.2s ease, color 0.2s ease;
@@ -149,7 +149,7 @@
         padding-top: 15px;
     }
 
-    /* Мобильное меню (скрыто на ПК) */
+    /* Мобильное меню */
     .mobile-menu-btn {
         display: none;
         position: fixed; top: 20px; left: 20px;
@@ -217,7 +217,7 @@
     .input-box {
         display: flex; align-items: center;
         background: var(--bg-color); border: 1px solid var(--card-border);
-        border-radius: 16px; padding: 12px 15px; /* Увеличен паддинг для пальцев */
+        border-radius: 16px; padding: 12px 15px;
         transition: border-color 0.3s ease;
     }
     .input-box:focus-within { border-color: var(--logo-c1); }
@@ -313,9 +313,9 @@
     .screen-dimmer { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 106; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
     .screen-dimmer.active { opacity: 1; }
 
-    /* Форма входа */
-    .login-box { width: 100%; max-width: 400px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transform: translateY(20px); transition: transform 0.4s ease; }
-    .login-page.open .login-box { transform: translateY(0); }
+    /* Формы (Login, Sign-up, Switcher) */
+    .login-box, .switcher-box { width: 100%; max-width: 400px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transform: translateY(20px); transition: transform 0.4s ease; }
+    .login-page.open .login-box, .signup-page.open .login-box, .switcher-page.open .switcher-box { transform: translateY(0); }
     .login-title { font-size: 28px; font-weight: bold; text-align: center; margin-bottom: 30px; background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; transition: --logo-c1 0.6s ease, --logo-c2 0.6s ease; }
     .input-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
     .input-group input { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-color); font-size: 16px; outline: none; font-family: inherit; transition: border-color 0.3s ease; }
@@ -323,32 +323,49 @@
     .error-msg { color: #ff4d4d; font-size: 13px; text-align: center; margin-top: 15px; display: none; font-weight: 500; }
     .error-msg.show { display: block; }
 
-    /* Подтверждение */
-    .confirm-page { z-index: 108; flex-direction: column; padding-top: 10vh; }
-    .confirm-container { display: flex; flex-direction: column; align-items: center; gap: 25px; transform: translateY(20px); transition: transform 0.4s ease; padding: 0 20px; }
-    .confirm-page.open .confirm-container { transform: translateY(0); }
-    .avatar-circle { width: 160px; height: 160px; border-radius: 50%; background: var(--card-bg); border: 4px solid var(--logo-c1); box-shadow: 0 0 30px var(--logo-c1), inset 0 0 20px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; transition: --logo-c1 0.6s ease; }
-    .avatar-circle svg { width: 100%; height: 100%; }
-    .confirm-login-btn { width: 100%; max-width: 280px; padding: 16px; border-radius: 12px; border: none; background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); color: white; font-size: 18px; font-weight: bold; cursor: pointer; transition: opacity 0.3s ease, transform 0.2s ease, --logo-c1 0.6s ease, --logo-c2 0.6s ease; }
-    .confirm-login-btn:active { transform: scale(0.98); }
-    .switch-account-btn { background: transparent; border: none; color: var(--text-color); opacity: 0.6; font-size: 14px; cursor: pointer; text-decoration: underline; transition: opacity 0.2s ease; font-family: inherit; padding: 10px; }
-    .switch-account-btn:active { opacity: 1; }
+    /* Чекбоксы для Sign-up */
+    .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; text-align: left; }
+    .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--logo-c1); }
+    .checkbox-group label { font-size: 13px; opacity: 0.8; cursor: pointer; }
 
-    /* Свитчер */
-    .switcher-box { width: 100%; max-width: 420px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transform: translateY(20px); transition: transform 0.4s ease; }
-    .switcher-page.open .switcher-box { transform: translateY(0); }
-    .accounts-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
-    .account-item { display: flex; align-items: center; gap: 15px; padding: 14px 20px; border-radius: 14px; background: var(--bg-color); border: 1px solid var(--card-border); cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
-    .account-item:active { transform: scale(0.98); }
-    .account-item.active { border: 2px solid var(--logo-c1); background: rgba(138, 43, 226, 0.1); }
-    .account-avatar-small { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: #2c2f33; flex-shrink: 0; }
-    .account-avatar-small svg { width: 100%; height: 100%; }
-    .account-name { font-size: 16px; font-weight: 600; color: var(--text-color); flex-grow: 1; }
-    .account-actions { display: flex; flex-direction: column; gap: 10px; }
-    .secondary-btn { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--card-border); background: transparent; color: var(--text-color); font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
-    .secondary-btn:active { background: var(--panel-hover); border-color: var(--logo-c1); }
+    /* Profile Page */
+    .profile-page { flex-direction: column; padding: 100px 20px 40px 20px; display: block; overflow-y: auto; }
+    .profile-box { width: 100%; max-width: 600px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(20px); }
+    .profile-header { display: flex; align-items: center; gap: 25px; margin-bottom: 30px; }
+    .profile-avatar-wrap { position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 3px solid var(--logo-c1); flex-shrink: 0; }
+    .profile-avatar-wrap:hover .avatar-overlay { opacity: 1; }
+    .profile-avatar { width: 100%; height: 100%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; }
+    .profile-avatar svg, .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+    .avatar-overlay svg { width: 40px; height: 40px; stroke: white; fill: none; }
+    .profile-info { flex-grow: 1; }
+    .profile-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .profile-nick { font-size: 28px; font-weight: bold; color: var(--text-color); }
+    .profile-id { font-size: 16px; opacity: 0.5; margin-top: 5px; }
+    .edit-nick-btn { background: var(--bg-color); border: 1px solid var(--card-border); border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 5px; color: var(--text-color); }
+    .edit-nick-btn:hover { border-color: var(--logo-c1); }
+    .edit-nick-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+    .profile-divider { width: 100%; height: 1px; background: var(--card-border); margin-bottom: 25px; }
+    .profile-stats { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+    .stat-row { display: flex; justify-content: space-between; font-size: 16px; padding: 10px 0; border-bottom: 1px dashed var(--card-border); }
+    .stat-row span:first-child { opacity: 0.7; }
+    .stat-row span:last-child { font-weight: bold; color: var(--logo-c1); }
+    .logout-profile-btn { background: #ff4d4d; margin-top: 10px; }
 
-    /* Успех */
+    /* Friends Page */
+    .friends-page { flex-direction: column; display: block; padding: 100px 20px 40px 20px; overflow-y: auto; }
+    .friends-box { width: 100%; max-width: 600px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(20px); }
+    .search-bar { margin-bottom: 25px; }
+    .search-bar input { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-color); font-size: 16px; outline: none; }
+    .search-bar input:focus { border-color: var(--logo-c1); }
+    .friends-list-container { display: flex; flex-direction: column; gap: 10px; }
+    .friend-item { display: flex; align-items: center; gap: 15px; padding: 12px 20px; border-radius: 14px; background: var(--bg-color); border: 1px solid var(--card-border); }
+    .friend-avatar { width: 40px; height: 40px; border-radius: 50%; background: #2c2f33; overflow: hidden; }
+    .friend-avatar svg { width: 100%; height: 100%; }
+    .friend-name { font-size: 16px; font-weight: 600; }
+    .friend-id { font-size: 12px; opacity: 0.5; }
+
+    /* Success Page */
     .success-page { z-index: 115; flex-direction: column; background: var(--bg-color); }
     .success-container { display: flex; flex-direction: column; align-items: center; text-align: center; transform: scale(0.9); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); padding: 0 20px; }
     .success-page.open .success-container { transform: scale(1); }
@@ -363,7 +380,7 @@
     .success-subtitle { font-size: 16px; color: var(--text-color); opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease 1.1s, transform 0.5s ease 1.1s; }
     .success-page.open .success-title, .success-page.open .success-subtitle { opacity: 1; transform: translateY(0); }
 
-    /* Модальное окно оплаты */
+    /* Модалки */
     .checkout-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
     .checkout-modal.open { opacity: 1; pointer-events: auto; }
     .checkout-content { background: var(--bg-color); padding: 40px; border-radius: 24px; text-align: center; width: 100%; max-width: 400px; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
@@ -375,55 +392,29 @@
     .checkout-title { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
     .checkout-desc { font-size: 14px; opacity: 0.7; }
 
-    /* =========================================
-       СТРАНИЦА SUPPORT
-       ========================================= */
-    .support-box {
-        width: 100%; max-width: 600px; padding: 40px; border-radius: 24px;
-        background: var(--card-bg); border: 1px solid var(--card-border);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-        display: flex; flex-direction: column; gap: 20px;
-    }
+    /* Support & Gifts */
+    .support-box { width: 100%; max-width: 600px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); display: flex; flex-direction: column; gap: 20px; }
     .support-header { display: flex; align-items: center; gap: 15px; }
     .support-avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--logo-c1); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .support-avatar svg { width: 100%; height: 100%; }
+    .support-avatar svg, .support-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .support-username { font-size: 24px; font-weight: bold; color: var(--text-color); }
     .support-question { font-size: 20px; font-weight: bold; margin-top: 10px; }
-    .support-textarea {
-        width: 100%; min-height: 150px; padding: 16px; border-radius: 16px;
-        border: 1px solid var(--card-border); background: var(--bg-color);
-        color: var(--text-color); font-size: 16px; font-family: inherit;
-        outline: none; resize: vertical; transition: border-color 0.3s ease;
-    }
+    .support-textarea { width: 100%; min-height: 150px; padding: 16px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-color); font-size: 16px; font-family: inherit; outline: none; resize: vertical; transition: border-color 0.3s ease; }
     .support-textarea:focus { border-color: var(--logo-c1); }
     .support-textarea::placeholder { color: var(--text-color); opacity: 0.3; }
 
-    /* =========================================
-       СТРАНИЦА GIFTS
-       ========================================= */
     .gifts-container { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; max-width: 900px; padding: 0 15px; }
     .gifts-header { text-align: center; position: relative; width: 100%; }
     .gifts-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 100%; }
-    
-    .gift-card {
-        width: 220px; height: 260px; border-radius: 24px;
-        background: var(--card-bg); border: 1px solid var(--card-border);
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px;
-        cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;
-        position: relative; overflow: hidden;
-    }
+    .gift-card { width: 220px; height: 260px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden; }
     .gift-card:active:not(.disabled) { transform: scale(0.97); }
     .gift-card.disabled { cursor: not-allowed; opacity: 0.6; filter: grayscale(0.8); }
     .gift-icon { font-size: 80px; transition: transform 0.3s ease; text-shadow: 0 10px 20px rgba(0,0,0,0.2); }
     .gift-title { font-size: 18px; font-weight: bold; color: var(--text-color); }
     .gift-reward-text { font-size: 14px; opacity: 0.7; }
     .gift-timer { font-size: 16px; font-weight: bold; color: #ff4d4d; display: none; }
-    
     .gift-card.opening .gift-icon { animation: shakeGift 0.5s ease infinite; }
     @keyframes shakeGift { 0% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-10deg) scale(1.1); } 50% { transform: rotate(10deg) scale(1.1); } 75% { transform: rotate(-10deg) scale(1.1); } 100% { transform: rotate(0deg) scale(1); } }
-    
-    /* Модальное окно награды */
     .reward-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 310; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
     .reward-modal.open { opacity: 1; pointer-events: auto; }
     .reward-content { background: var(--card-bg); padding: 40px; border-radius: 24px; text-align: center; width: 100%; max-width: 350px; transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid var(--logo-c1); box-shadow: 0 0 40px var(--logo-c1); }
@@ -432,35 +423,30 @@
     .reward-coins { font-size: 48px; font-weight: bold; color: gold; text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 
     /* =========================================
-       МЕДИА-ЗАПРОСЫ (АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ)
+       МЕДИА-ЗАПРОСЫ
        ========================================= */
-
-    /* Планшеты (iPad и т.д.) */
     @media (max-width: 1024px) {
         .settings-page { padding: 100px 20px 40px 20px; }
         .shop-widget { max-width: 90%; }
         .gifts-grid { gap: 15px; }
+        .profile-box, .friends-box { max-width: 90%; }
     }
 
-    /* Телефоны и небольшие планшеты */
     @media (max-width: 768px) {
-        /* Глобальная адаптация элементов */
         .logo-wrap { left: 80px; top: 15px; }
         .logo { font-size: 28px; }
         .mobile-menu-btn { display: flex; top: 15px; left: 15px; }
-        .hover-zone { display: none; } /* Отключаем зону наведения */
+        .hover-zone { display: none; }
         .side-panel { width: 85vw; max-width: 320px; padding-top: 70px; }
         .mobile-overlay.open { display: block; }
         .close-panel-btn { display: flex; }
 
-        /* Верхняя панель */
         .top-right-controls { top: 15px; right: 15px; gap: 8px; }
         .control-btn { width: 48px; height: 48px; }
         .control-btn svg { width: 22px; height: 22px; }
         .global-coins { top: 15px; right: 75px; padding: 6px 12px; font-size: 14px; }
         .global-coins .coin-icon { width: 16px; height: 16px; }
 
-        /* Главная страница (Магазин) */
         .main-content { padding: 80px 15px 30px 15px; align-items: flex-start; }
         .shop-widget { padding: 25px 20px; border-radius: 20px; margin-top: 10px; }
         .shop-title { font-size: 24px; }
@@ -471,27 +457,27 @@
         .equals-sign { padding: 0; transform: rotate(90deg); font-size: 20px; margin: -5px 0; text-align: center; }
         .input-box { padding: 10px 15px; }
         
-        /* Настройки */
         .settings-page { padding: 80px 15px 30px 15px; display: block; }
         .settings-title { font-size: 24px; margin-bottom: 20px; }
         .themes-grid { flex-direction: column; gap: 10px; }
         .theme-card { width: 100%; min-width: unset; padding: 18px 20px; }
-        .theme-circles { width: 44px; height: 44px; }
-        .circle-1, .circle-2 { width: 30px; height: 30px; }
         
-        /* Поддержка */
+        .profile-box, .friends-box { padding: 20px; margin: 0 15px; }
+        .profile-header { flex-direction: column; text-align: center; gap: 15px; }
+        .profile-name-row { justify-content: center; }
+        .profile-nick { font-size: 22px; }
+        .stat-row { font-size: 14px; }
+
         .support-box { padding: 25px 20px; margin: 0 15px; }
         .support-header { flex-direction: column; text-align: center; }
         .support-question { font-size: 18px; text-align: center; }
         .support-textarea { min-height: 120px; }
         
-        /* Подарки */
         .gifts-container { padding: 0 15px; gap: 20px; margin-top: 60px; }
         .gifts-grid { flex-direction: column; align-items: center; gap: 15px; }
         .gift-card { width: 100%; max-width: 320px; height: auto; padding: 25px; }
         .gift-icon { font-size: 60px; }
         
-        /* Формы и модалки */
         .login-box, .switcher-box { padding: 30px 20px; margin: 0 15px; border-radius: 20px; }
         .login-title { font-size: 22px; margin-bottom: 20px; }
         .avatar-circle { width: 130px; height: 130px; }
@@ -499,14 +485,11 @@
         .success-title { font-size: 20px; }
         .success-subtitle { font-size: 14px; }
         
-        /* Плавное отключение hover-эффектов для сенсорных экранов */
         .theme-card:hover::before { opacity: 0; }
         .control-btn:hover { transform: none; }
         .global-coins:hover { transform: none; }
-        input[type="range"]::-webkit-slider-thumb:hover { transform: none; }
     }
 
-    /* Очень маленькие телефоны (iPhone SE и т.д.) */
     @media (max-width: 380px) {
         .logo-wrap { left: 70px; top: 18px; }
         .logo { font-size: 22px; }
@@ -515,22 +498,17 @@
         .control-btn { width: 42px; height: 42px; }
         .control-btn svg { width: 18px; height: 18px; }
         .global-coins { top: 12px; right: 65px; padding: 4px 10px; font-size: 12px; }
-        
         .shop-widget { padding: 15px; }
-        .input-box input { font-size: 16px !important; }
-        .currency-select { font-size: 14px !important; }
         .primary-btn { padding: 15px; font-size: 16px; }
     }
 </style>
 </head>
 <body class="theme-standart">
 
-    <!-- Мобильное меню (бургер) -->
+    <!-- Мобильное меню -->
     <button class="mobile-menu-btn" id="mobileMenuBtn">
         <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
-
-    <!-- Оверлей для мобильного меню -->
     <div class="mobile-overlay" id="mobileOverlay"></div>
 
     <!-- Логотип -->
@@ -544,7 +522,7 @@
 
     <!-- Кнопки в правом верхнем углу -->
     <div class="top-right-controls">
-        <button class="control-btn theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">
+        <button class="control-btn theme-toggle" id="themeToggle">
             <svg class="icon-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <g class="icon-stroke" stroke-width="2" stroke-linecap="round">
                     <line x1="12" y1="2" x2="12" y2="5" /><line x1="12" y1="19" x2="12" y2="22" />
@@ -559,7 +537,7 @@
             </svg>
         </button>
 
-        <button class="control-btn account-toggle" id="accountToggle" title="Account">
+        <button class="control-btn account-toggle" id="accountToggle">
             <svg class="anon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path class="icon-stroke" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2" stroke-linecap="round"/>
                 <circle class="icon-stroke" cx="12" cy="7" r="4" stroke-width="2"/>
@@ -568,7 +546,7 @@
         </button>
     </div>
 
-    <!-- Зона панели (скрыта на мобильных) -->
+    <!-- Зона панели -->
     <div class="hover-zone" id="hoverZone"></div>
     <div class="screen-dimmer" id="screenDimmer"></div>
 
@@ -577,8 +555,9 @@
         <button class="close-panel-btn" id="closePanelBtn">&times;</button>
         <div class="panel-header">Menu</div>
         <ul class="panel-menu">
-            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a></li>
-            <li><a href="#"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</a></li>
+            <li><button class="settings-toggle" id="navHome"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</button></li>
+            <li><button class="settings-toggle" id="navProfile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</button></li>
+            <li><button class="settings-toggle" id="navFriends"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Friends</button></li>
             <li>
                 <button class="settings-toggle" id="openSettings">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -640,7 +619,76 @@
         </div>
     </div>
 
-    <!-- СТРАНИЦА SUPPORT -->
+    <!-- СТРАНИЦА ПРОФИЛЯ -->
+    <div class="page-overlay profile-page" id="profilePage">
+        <div class="profile-box">
+            <div class="profile-header">
+                <div class="profile-avatar-wrap" id="profileAvatarWrap">
+                    <div class="profile-avatar" id="profileAvatar"></div>
+                    <div class="avatar-overlay">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-name-row">
+                        <span class="profile-nick" id="profileNick">Username</span>
+                        <button class="edit-nick-btn" id="editNickBtn"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Edit</button>
+                    </div>
+                    <div class="profile-id" id="profileId">(ID: 123456)</div>
+                </div>
+            </div>
+            <div class="profile-divider"></div>
+            <div class="profile-stats">
+                <div class="stat-row"><span>Time on site:</span> <span id="statTime">0h 0m</span></div>
+                <div class="stat-row"><span>Total coins received:</span> <span id="statCoins">0</span></div>
+                <div class="stat-row"><span>Total Robux purchased:</span> <span id="statRobux">0</span></div>
+                <div class="stat-row"><span>Current theme:</span> <span id="statTheme">Standart</span></div>
+                <div class="stat-row"><span>Friends:</span> <span id="statFriends">0</span></div>
+            </div>
+            <button class="primary-btn logout-profile-btn" id="logoutProfileBtn">Log Out</button>
+        </div>
+    </div>
+    <input type="file" id="avatarUpload" accept="image/*" style="display:none;">
+
+    <!-- СТРАНИЦА ДРУЗЕЙ -->
+    <div class="page-overlay friends-page" id="friendsPage">
+        <div class="friends-box">
+            <h1 class="settings-title">Friends</h1>
+            <div class="search-bar">
+                <input type="text" id="friendSearch" placeholder="Find by ID">
+            </div>
+            <div class="friends-list-container" id="friendsListContainer">
+                <div class="spinner" style="margin: 40px auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА РЕГИСТРАЦИИ -->
+    <div class="page-overlay signup-page" id="signupPage">
+        <div class="login-box">
+            <div class="login-title">Sign Up</div>
+            <form id="signupForm">
+                <div class="input-group">
+                    <input type="text" id="signupNick" placeholder="Nickname" required>
+                    <input type="password" id="signupPass" placeholder="Password" required>
+                    <input type="password" id="signupConfirm" placeholder="Confirm Password" required>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">Check to agree to account creation</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="notRobot" required>
+                    <label for="notRobot">Confirm you are not a robot</label>
+                </div>
+                <button type="submit" class="primary-btn">Create</button>
+                <div class="error-msg" id="signupError"></div>
+            </form>
+            <button class="switch-account-btn" id="goToLoginBtn" style="margin-top:20px; width:100%; text-align:center;">Already have an account? Log In</button>
+        </div>
+    </div>
+
+    <!-- SUPPORT -->
     <div class="page-overlay" id="supportPage">
         <div class="support-box">
             <div class="support-header">
@@ -653,7 +701,7 @@
         </div>
     </div>
 
-    <!-- СТРАНИЦА GIFTS -->
+    <!-- GIFTS -->
     <div class="page-overlay" id="giftsPage" style="flex-direction: column;">
         <div class="gifts-container">
             <div class="gifts-header">
@@ -682,7 +730,7 @@
         </div>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО НАГРАДЫ -->
+    <!-- МОДАЛКИ -->
     <div class="reward-modal" id="rewardModal">
         <div class="reward-content">
             <h2 class="reward-title">Congratulations!</h2>
@@ -694,7 +742,6 @@
         </div>
     </div>
 
-    <!-- Модальное окно оплаты -->
     <div class="checkout-modal" id="checkoutModal">
         <div class="checkout-content">
             <div class="spinner" id="checkoutSpinner"></div>
@@ -706,7 +753,7 @@
         </div>
     </div>
 
-    <!-- Страница настроек -->
+    <!-- Настройки -->
     <div class="page-overlay settings-page" id="settingsPage">
         <h1 class="settings-title">Settings</h1>
         <div class="sub-header">Themes</div>
@@ -717,7 +764,7 @@
         </div>
     </div>
 
-    <!-- Страница входа -->
+    <!-- Вход -->
     <div class="page-overlay login-page" id="loginPage">
         <div class="login-box">
             <div class="login-title">Log In to Roblox</div>
@@ -729,10 +776,11 @@
                 <button type="submit" class="primary-btn">Log-In</button>
                 <div class="error-msg" id="loginError">Incorrect login or password</div>
             </form>
+            <button class="switch-account-btn" id="goToSignupBtn" style="margin-top:20px; width:100%; text-align:center;">Don't have an account? Sign Up</button>
         </div>
     </div>
 
-    <!-- Страница подтверждения -->
+    <!-- Подтверждение -->
     <div class="page-overlay confirm-page" id="confirmPage">
         <div class="confirm-container">
             <div class="avatar-circle" id="confirmAvatar"></div>
@@ -741,33 +789,33 @@
         </div>
     </div>
 
-    <!-- Меню аккаунтов -->
+    <!-- Свитчер -->
     <div class="page-overlay switcher-page" id="switcherPage">
         <div class="switcher-box">
             <div class="login-title">Accounts</div>
             <div class="accounts-list" id="accountsList"></div>
             <div class="account-actions">
                 <button class="primary-btn" id="switcherLoginBtn">Log-In</button>
-                <button class="secondary-btn" id="addAccountBtn">+ Add Account</button>
+                <button class="secondary-btn" id="addAccountBtn">+ Sign Up</button>
                 <button class="switch-account-btn" id="logoutBtn" style="margin-top: 15px; text-align: center;">Log Out from all accounts</button>
             </div>
         </div>
     </div>
 
-    <!-- Страница успеха -->
+    <!-- Успех -->
     <div class="page-overlay success-page" id="successPage">
         <div class="success-container">
             <svg class="checkmark-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <circle class="checkmark-circle" cx="50" cy="50" r="40" />
                 <path class="checkmark-path" d="M 30 50 L 45 65 L 75 35" />
             </svg>
-            <div class="success-title">Вы успешно вошли в свой аккаунт Roblox!</div>
+            <div class="success-title" id="successTitle">Вы успешно вошли в свой аккаунт Roblox!</div>
             <div class="success-subtitle">Спасибо что пользуетесь нашим сайтом</div>
         </div>
     </div>
 
 <script>
-    // --- БАЗА ДАННЫХ АККАУНТОВ ---
+    // --- ДАННЫЕ ---
     const AVATARS = {
         'admin': `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#2c2f33"/><rect x="30" y="60" width="40" height="40" rx="8" fill="#ffffff"/><rect x="25" y="20" width="50" height="40" rx="10" fill="#ffffff"/><rect x="40" y="30" width="6" height="10" fill="#000000"/><rect x="54" y="30" width="6" height="10" fill="#000000"/><path d="M 40 45 Q 50 52 60 45" stroke="#000000" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
         'test': `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#4a235a"/><rect x="30" y="60" width="40" height="40" rx="8" fill="#e74c3c"/><rect x="25" y="20" width="50" height="40" rx="10" fill="#f1c40f"/><rect x="40" y="30" width="6" height="10" fill="#000000"/><rect x="54" y="30" width="6" height="10" fill="#000000"/><path d="M 40 45 Q 50 52 60 45" stroke="#000000" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
@@ -776,6 +824,13 @@
     let savedAccounts = JSON.parse(localStorage.getItem('savedAccounts')) || [];
     let activeAccountId = localStorage.getItem('activeAccountId') || null;
     let tempAccountForConfirmation = null;
+
+    // Время на сайте
+    let firstVisit = localStorage.getItem('firstVisit');
+    if (!firstVisit) {
+        firstVisit = Date.now();
+        localStorage.setItem('firstVisit', firstVisit);
+    }
 
     // --- ТЕМА ---
     const themeToggle = document.getElementById('themeToggle');
@@ -786,7 +841,7 @@
         localStorage.setItem('theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
     });
 
-    // --- БОКОВАЯ ПАНЕЛЬ ---
+    // --- ПАНЕЛЬ ---
     const hoverZone = document.getElementById('hoverZone');
     const sidePanel = document.getElementById('sidePanel');
     let closeTimer;
@@ -797,7 +852,6 @@
     hoverZone.addEventListener('mouseleave', scheduleClose);
     sidePanel.addEventListener('mouseleave', scheduleClose);
 
-    // --- МОБИЛЬНОЕ МЕНЮ ---
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileOverlay = document.getElementById('mobileOverlay');
     const closePanelBtn = document.getElementById('closePanelBtn');
@@ -805,55 +859,57 @@
     mobileMenuBtn.addEventListener('click', () => {
         sidePanel.classList.add('open');
         mobileOverlay.classList.add('open');
-        document.body.classList.add('panel-open'); // Блокируем фон
+        document.body.classList.add('panel-open');
     });
     
     function closeMobileMenu() {
         sidePanel.classList.remove('open');
         mobileOverlay.classList.remove('open');
-        document.body.classList.remove('panel-open'); // Возвращаем скролл
+        document.body.classList.remove('panel-open');
     }
-
     mobileOverlay.addEventListener('click', closeMobileMenu);
     closePanelBtn.addEventListener('click', closeMobileMenu);
 
-    // Закрываем панель при клике на пункты меню
-    document.querySelectorAll('.panel-menu a, .panel-bottom-menu button').forEach(item => {
-        item.addEventListener('click', closeMobileMenu);
-    });
-
-    // --- УПРАВЛЕНИЕ СТРАНИЦАМИ ---
-    const settingsPage = document.getElementById('settingsPage');
-    const loginPage = document.getElementById('loginPage');
-    const confirmPage = document.getElementById('confirmPage');
-    const switcherPage = document.getElementById('switcherPage');
-    const successPage = document.getElementById('successPage');
-    const supportPage = document.getElementById('supportPage');
-    const giftsPage = document.getElementById('giftsPage');
-    
-    const openSettings = document.getElementById('openSettings');
-    const accountToggle = document.getElementById('accountToggle');
-    const logoClick = document.getElementById('logoClick');
-    const openSupport = document.getElementById('openSupport');
-    const openGifts = document.getElementById('openGifts');
+    // --- СТРАНИЦЫ ---
+    const pages = {
+        settings: document.getElementById('settingsPage'),
+        login: document.getElementById('loginPage'),
+        confirm: document.getElementById('confirmPage'),
+        switcher: document.getElementById('switcherPage'),
+        success: document.getElementById('successPage'),
+        support: document.getElementById('supportPage'),
+        gifts: document.getElementById('giftsPage'),
+        profile: document.getElementById('profilePage'),
+        friends: document.getElementById('friendsPage'),
+        signup: document.getElementById('signupPage')
+    };
 
     function closeAllPages() {
-        settingsPage.classList.remove('open');
-        loginPage.classList.remove('open');
-        confirmPage.classList.remove('open');
-        switcherPage.classList.remove('open');
-        successPage.classList.remove('open');
-        supportPage.classList.remove('open');
-        giftsPage.classList.remove('open');
+        Object.values(pages).forEach(p => p.classList.remove('open'));
     }
 
-    openSettings.addEventListener('click', () => { closeAllPages(); settingsPage.classList.add('open'); closeMobileMenu(); });
-    logoClick.addEventListener('click', closeAllPages);
+    document.getElementById('logoClick').addEventListener('click', closeAllPages);
+    document.getElementById('navHome').addEventListener('click', () => { closeAllPages(); closeMobileMenu(); });
+    
+    document.getElementById('openSettings').addEventListener('click', () => { closeAllPages(); pages.settings.classList.add('open'); closeMobileMenu(); });
+    document.getElementById('openSupport').addEventListener('click', () => { 
+        closeAllPages(); 
+        if (activeAccountId) {
+            const acc = savedAccounts.find(a => a.id === activeAccountId);
+            document.getElementById('supportAvatar').innerHTML = acc.avatar;
+            document.getElementById('supportUsername').textContent = acc.name;
+        } else {
+            document.getElementById('supportAvatar').innerHTML = `<svg viewBox="0 0 24 24"><path stroke="var(--text-color)" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2" fill="none"/><circle stroke="var(--text-color)" cx="12" cy="7" r="4" stroke-width="2" fill="none"/></svg>`;
+            document.getElementById('supportUsername').textContent = "Guest";
+        }
+        document.getElementById('supportText').value = '';
+        pages.support.classList.add('open'); 
+        closeMobileMenu(); 
+    });
 
     // --- ВЫБОР ТЕМЫ ---
     const screenDimmer = document.getElementById('screenDimmer');
-    const cards = document.querySelectorAll('.theme-card');
-    cards.forEach(card => {
+    document.querySelectorAll('.theme-card').forEach(card => {
         card.addEventListener('mouseenter', () => screenDimmer.classList.add('active'));
         card.addEventListener('mouseleave', () => screenDimmer.classList.remove('active'));
         card.addEventListener('click', () => {
@@ -862,16 +918,13 @@
             localStorage.setItem('site-theme', card.getAttribute('data-theme'));
         });
     });
-
     const savedSiteTheme = localStorage.getItem('site-theme');
     if (savedSiteTheme) {
         document.body.classList.remove('theme-standart', 'theme-gold', 'theme-blue');
         document.body.classList.add(savedSiteTheme);
     }
 
-    // =========================================
-    // ЛОГИКА МАГАЗИНА
-    // =========================================
+    // --- МАГАЗИН ---
     const BASE_RATE_USD = 1.25; 
     const exchangeRates = { USD: 1.00, EUR: 0.93, RUB: 80.00, UAH: 36.416, KZT: 517.00, BYN: 3.25, GBP: 0.79, CNY: 7.23 };
     const symbols = { USD: '$', EUR: '€', RUB: '₽', UAH: '₴', KZT: '₸', BYN: 'Br', GBP: '£', CNY: '¥' };
@@ -893,12 +946,10 @@
         if (isNaN(robux)) robux = 100;
         let calcRobux = Math.max(100, Math.min(20000, robux));
         robuxSlider.value = calcRobux;
-
         const currency = currencySelect.value;
         const rate = exchangeRates[currency];
         const realPrice = (calcRobux / 100) * BASE_RATE_USD * rate;
         const discountedPrice = realPrice * (1 - DISCOUNT);
-        
         priceInput.value = formatPrice(discountedPrice, currency);
         originalPriceSpan.textContent = formatPrice(realPrice, currency) + ' ' + currency;
     }
@@ -911,10 +962,8 @@
         const realPrice = price / (1 - DISCOUNT);
         let robux = (realPrice / (BASE_RATE_USD * rate)) * 100;
         robux = Math.round(Math.max(100, Math.min(20000, robux)));
-        
         robuxInput.value = robux;
         robuxSlider.value = robux;
-        
         const finalRealPrice = (robux / 100) * BASE_RATE_USD * rate;
         const finalDiscountedPrice = finalRealPrice * (1 - DISCOUNT);
         priceInput.value = formatPrice(finalDiscountedPrice, currency);
@@ -929,7 +978,6 @@
         robuxInput.value = val;
         updatePriceFromRobux();
     });
-
     priceInput.addEventListener('input', () => { if (priceInput.value === '') return; updateRobuxFromPrice(); });
     priceInput.addEventListener('blur', () => {
         let val = parseFloat(priceInput.value);
@@ -939,22 +987,19 @@
         const minDiscountedPrice = minRealPrice * (1 - DISCOUNT);
         const maxRealPrice = (20000 / 100) * BASE_RATE_USD * rate;
         const maxDiscountedPrice = maxRealPrice * (1 - DISCOUNT);
-        
         if (isNaN(val) || val < minDiscountedPrice) val = minDiscountedPrice;
         if (val > maxDiscountedPrice) val = maxDiscountedPrice;
         priceInput.value = formatPrice(val, currency);
         updateRobuxFromPrice();
     });
-
     robuxSlider.addEventListener('input', (e) => {
         robuxInput.value = e.target.value;
         updatePriceFromRobux();
     });
-
     currencySelect.addEventListener('change', () => { updatePriceFromRobux(); });
     updatePriceFromRobux();
 
-    // --- МОДАЛЬНОЕ ОКНО ОПЛАТЫ ---
+    // --- ОПЛАТА ---
     const checkoutModal = document.getElementById('checkoutModal');
     const checkoutSpinner = document.getElementById('checkoutSpinner');
     const checkoutSuccessIcon = document.getElementById('checkoutSuccessIcon');
@@ -967,12 +1012,10 @@
         const price = priceInput.value;
         const currency = currencySelect.value;
         const symbol = symbols[currency];
-
         checkoutTitle.textContent = `Buying ${amount} R$...`;
         checkoutDesc.textContent = `Processing payment of ${symbol}${price} ${currency} (with 10% discount)`;
         checkoutSpinner.style.display = 'block';
         checkoutSuccessIcon.style.display = 'none';
-
         checkoutModal.classList.add('open');
 
         setTimeout(() => {
@@ -980,17 +1023,20 @@
             checkoutSuccessIcon.style.display = 'block';
             checkoutTitle.textContent = 'Purchase Successful!';
             checkoutDesc.textContent = `You have bought ${amount} R$. (Demo)`;
+            
+            // Сохраняем статистику покупок
+            if (activeAccountId) {
+                let totalRobux = parseInt(localStorage.getItem(`robux_${activeAccountId}`)) || 0;
+                totalRobux += parseInt(amount);
+                localStorage.setItem(`robux_${activeAccountId}`, totalRobux);
+            }
+
             setTimeout(() => { checkoutModal.classList.remove('open'); }, 3000);
         }, 2000);
     });
+    checkoutModal.addEventListener('click', (e) => { if (e.target === checkoutModal) checkoutModal.classList.remove('open'); });
 
-    checkoutModal.addEventListener('click', (e) => {
-        if (e.target === checkoutModal) checkoutModal.classList.remove('open');
-    });
-
-    // =========================================
-    // ЛОГИКА АККАУНТА
-    // =========================================
+    // --- АККАУНТЫ ---
     function updateMainAvatar() {
         const container = document.getElementById('mainAvatarContainer');
         if (activeAccountId) {
@@ -1029,45 +1075,48 @@
                 localStorage.setItem('activeAccountId', activeAccountId);
                 updateMainAvatar();
                 renderAccountsList();
-                switcherPage.classList.remove('open');
+                pages.switcher.classList.remove('open');
             });
             list.appendChild(item);
         });
     }
 
-    accountToggle.addEventListener('click', () => {
+    document.getElementById('accountToggle').addEventListener('click', () => {
         closeAllPages();
         if (activeAccountId) {
             renderAccountsList();
-            switcherPage.classList.add('open');
+            pages.switcher.classList.add('open');
         } else {
-            loginPage.classList.add('open');
+            pages.login.classList.add('open');
             document.getElementById('loginForm').reset();
             document.getElementById('loginError').classList.remove('show');
         }
         closeMobileMenu();
     });
 
-    const loginForm = document.getElementById('loginForm');
-    const loginError = document.getElementById('loginError');
-
-    loginForm.addEventListener('submit', (e) => {
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const username = document.getElementById('usernameInput').value.trim();
         const password = document.getElementById('passwordInput').value.trim();
 
-        if ((username === "admin" && password === "123") || (username === "test" && password === "123")) {
-            tempAccountForConfirmation = {
+        // Поиск аккаунта
+        const existingAcc = savedAccounts.find(a => a.name.toLowerCase() === username.toLowerCase());
+        
+        // Если пароль верный для существующего или тестовые данные
+        if ((existingAcc && existingAcc.password === password) || (username === "admin" && password === "123") || (username === "test" && password === "123")) {
+            tempAccountForConfirmation = existingAcc || {
                 id: username,
                 name: username,
-                avatar: savedAccounts.find(a => a.id === username)?.avatar || AVATARS['admin']
+                avatar: AVATARS[username] || AVATARS['admin'],
+                password: password
             };
             document.getElementById('confirmAvatar').innerHTML = tempAccountForConfirmation.avatar;
-            loginPage.classList.remove('open');
-            confirmPage.classList.add('open');
-            loginError.classList.remove('show');
+            pages.login.classList.remove('open');
+            pages.confirm.classList.add('open');
+            document.getElementById('loginError').classList.remove('show');
         } else {
-            loginError.classList.add('show');
+            document.getElementById('loginError').textContent = "Incorrect login or password";
+            document.getElementById('loginError').classList.add('show');
         }
     });
 
@@ -1080,73 +1129,223 @@
             activeAccountId = tempAccountForConfirmation.id;
             localStorage.setItem('activeAccountId', activeAccountId);
             updateMainAvatar();
-            confirmPage.classList.remove('open');
-            successPage.classList.add('open');
-            setTimeout(() => { successPage.classList.remove('open'); }, 4000);
+            pages.confirm.classList.remove('open');
+            pages.success.classList.add('open');
+            document.getElementById('successTitle').textContent = "Вы успешно вошли в свой аккаунт!";
+            setTimeout(() => { pages.success.classList.remove('open'); }, 4000);
             tempAccountForConfirmation = null;
         }
     });
 
     document.getElementById('switchAccountBtn').addEventListener('click', () => {
-        confirmPage.classList.remove('open');
-        loginPage.classList.add('open');
-        loginForm.reset();
+        pages.confirm.classList.remove('open');
+        pages.login.classList.add('open');
+        document.getElementById('loginForm').reset();
         document.getElementById('usernameInput').focus();
     });
 
-    document.getElementById('addAccountBtn').addEventListener('click', () => {
-        switcherPage.classList.remove('open');
-        loginPage.classList.add('open');
-        loginForm.reset();
-        document.getElementById('usernameInput').focus();
-    });
+    // --- РЕГИСТРАЦИЯ ---
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nick = document.getElementById('signupNick').value.trim();
+        const pass = document.getElementById('signupPass').value.trim();
+        const confirm = document.getElementById('signupConfirm').value.trim();
+        const agree = document.getElementById('agreeTerms').checked;
+        const robot = document.getElementById('notRobot').checked;
+        const errorEl = document.getElementById('signupError');
 
-    document.getElementById('switcherLoginBtn').addEventListener('click', () => {
-        switcherPage.classList.remove('open');
-        loginPage.classList.add('open');
-        loginForm.reset();
-        document.getElementById('usernameInput').focus();
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-        activeAccountId = null;
-        localStorage.removeItem('activeAccountId');
-        updateMainAvatar();
-        switcherPage.classList.remove('open');
-    });
-
-    // =========================================
-    // ЛОГИКА SUPPORT
-    // =========================================
-    openSupport.addEventListener('click', () => {
-        closeAllPages();
-        if (activeAccountId) {
-            const acc = savedAccounts.find(a => a.id === activeAccountId);
-            document.getElementById('supportAvatar').innerHTML = acc.avatar;
-            document.getElementById('supportUsername').textContent = acc.name;
-        } else {
-            document.getElementById('supportAvatar').innerHTML = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke="var(--text-color)" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2" stroke-linecap="round" fill="none"/><circle stroke="var(--text-color)" cx="12" cy="7" r="4" stroke-width="2" fill="none"/></svg>`;
-            document.getElementById('supportUsername').textContent = "Guest";
+        if (!nick || !pass) return;
+        if (pass !== confirm) {
+            errorEl.textContent = "Passwords do not match";
+            errorEl.classList.add('show');
+            return;
         }
-        document.getElementById('supportText').value = '';
-        supportPage.classList.add('open');
+        if (!agree || !robot) {
+            errorEl.textContent = "Please check both boxes";
+            errorEl.classList.add('show');
+            return;
+        }
+        if (savedAccounts.find(a => a.name.toLowerCase() === nick.toLowerCase())) {
+            errorEl.textContent = "This nickname is already taken";
+            errorEl.classList.add('show');
+            return;
+        }
+
+        const newId = "ID" + Math.floor(Math.random() * 1000000);
+        const newAccount = {
+            id: newId,
+            name: nick,
+            password: pass,
+            avatar: AVATARS['admin'] // Стандартный аватар
+        };
+
+        savedAccounts.push(newAccount);
+        localStorage.setItem('savedAccounts', JSON.stringify(savedAccounts));
+        
+        activeAccountId = newAccount.id;
+        localStorage.setItem('activeAccountId', activeAccountId);
+        
+        updateMainAvatar();
+        document.getElementById('signupForm').reset();
+        errorEl.classList.remove('show');
+        pages.signup.classList.remove('open');
+        pages.success.classList.add('open');
+        document.getElementById('successTitle').textContent = "Account created successfully!";
+        setTimeout(() => { pages.success.classList.remove('open'); }, 4000);
+    });
+
+    document.getElementById('goToSignupBtn').addEventListener('click', () => {
+        closeAllPages();
+        pages.signup.classList.add('open');
+    });
+    document.getElementById('goToLoginBtn').addEventListener('click', () => {
+        closeAllPages();
+        pages.login.classList.add('open');
+    });
+    document.getElementById('addAccountBtn').addEventListener('click', () => {
+        closeAllPages();
+        pages.signup.classList.add('open');
+    });
+
+    // --- ПРОФИЛЬ ---
+    document.getElementById('navProfile').addEventListener('click', () => {
+        closeAllPages();
+        if (!activeAccountId) {
+            pages.login.classList.add('open');
+        } else {
+            renderProfile();
+            pages.profile.classList.add('open');
+        }
         closeMobileMenu();
     });
 
-    document.getElementById('submitSupportBtn').addEventListener('click', () => {
-        const text = document.getElementById('supportText').value.trim();
-        if (text) {
-            document.getElementById('supportText').value = '';
-            alert('Complaint submitted successfully. We will review it shortly.');
-            closeAllPages();
-        } else {
-            alert('Please write your complaint first.');
+    function renderProfile() {
+        const acc = savedAccounts.find(a => a.id === activeAccountId);
+        if (!acc) return;
+
+        document.getElementById('profileNick').textContent = acc.name;
+        document.getElementById('profileId').textContent = `(ID: ${acc.id})`;
+        document.getElementById('profileAvatar').innerHTML = acc.avatar;
+        document.getElementById('statCoins').textContent = coins;
+        
+        let totalRobux = parseInt(localStorage.getItem(`robux_${activeAccountId}`)) || 0;
+        document.getElementById('statRobux').textContent = totalRobux;
+
+        // Тема
+        let themeName = "Standart";
+        if (document.body.classList.contains('theme-gold')) themeName = "Gold";
+        if (document.body.classList.contains('theme-blue')) themeName = "Blue";
+        document.getElementById('statTheme').textContent = themeName;
+
+        // Время
+        const timeMs = Date.now() - parseInt(firstVisit);
+        const mins = Math.floor(timeMs / 60000);
+        const hrs = Math.floor(mins / 60);
+        document.getElementById('statTime').textContent = `${hrs}h ${mins % 60}m`;
+
+        // Друзья
+        const friendsCount = 5; // Демо данные
+        document.getElementById('statFriends').textContent = friendsCount;
+    }
+
+    // Изменение аватара
+    document.getElementById('profileAvatarWrap').addEventListener('click', () => {
+        document.getElementById('avatarUpload').click();
+    });
+
+    document.getElementById('avatarUpload').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file && activeAccountId) {
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const dataUrl = evt.target.result;
+                const acc = savedAccounts.find(a => a.id === activeAccountId);
+                if (acc) {
+                    acc.avatar = `<img src="${dataUrl}" alt="avatar">`;
+                    localStorage.setItem('savedAccounts', JSON.stringify(savedAccounts));
+                    updateMainAvatar();
+                    renderProfile();
+                }
+            };
+            reader.readAsDataURL(file);
         }
     });
 
-    // =========================================
-    // ЛОГИКА GIFTS И ГЛОБАЛЬНЫХ МОНЕТ
-    // =========================================
+    // Изменение ника
+    document.getElementById('editNickBtn').addEventListener('click', () => {
+        const acc = savedAccounts.find(a => a.id === activeAccountId);
+        if (!acc) return;
+        const newNick = prompt("Enter new nickname:", acc.name);
+        if (newNick && newNick.trim() !== "") {
+            acc.name = newNick.trim();
+            localStorage.setItem('savedAccounts', JSON.stringify(savedAccounts));
+            updateMainAvatar();
+            renderProfile();
+        }
+    });
+
+    document.getElementById('logoutProfileBtn').addEventListener('click', () => {
+        activeAccountId = null;
+        localStorage.removeItem('activeAccountId');
+        updateMainAvatar();
+        closeAllPages();
+        pages.login.classList.add('open');
+    });
+
+    // --- ДРУЗЬЯ ---
+    document.getElementById('navFriends').addEventListener('click', () => {
+        closeAllPages();
+        if (!activeAccountId) {
+            pages.login.classList.add('open');
+        } else {
+            pages.friends.classList.add('open');
+            loadFriends();
+        }
+        closeMobileMenu();
+    });
+
+    function loadFriends() {
+        const container = document.getElementById('friendsListContainer');
+        container.innerHTML = '<div class="spinner" style="margin: 40px auto;"></div>';
+        
+        setTimeout(() => {
+            container.innerHTML = '';
+            const mockFriends = [
+                { name: "BuilderPro", id: "ID43892" },
+                { name: "NoobMaster", id: "ID99821" },
+                { name: "RobloxFan", id: "ID11223" },
+                { name: "Admin", id: "ID1" }
+            ];
+            mockFriends.forEach(f => {
+                const el = document.createElement('div');
+                el.className = 'friend-item';
+                el.innerHTML = `
+                    <div class="friend-avatar">${AVATARS['admin']}</div>
+                    <div>
+                        <div class="friend-name">${f.name}</div>
+                        <div class="friend-id">${f.id}</div>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+        }, 1500); // 1.5 сек загрузка
+    }
+
+    // Поиск друзей
+    document.getElementById('friendSearch').addEventListener('input', (e) => {
+        const val = e.target.value.toLowerCase();
+        document.querySelectorAll('.friend-item').forEach(item => {
+            const name = item.querySelector('.friend-name').textContent.toLowerCase();
+            const id = item.querySelector('.friend-id').textContent.toLowerCase();
+            if (name.includes(val) || id.includes(val)) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+
+    // --- ГИФТЫ ---
     const rewardModal = document.getElementById('rewardModal');
     const globalCoinsDisplay = document.getElementById('globalCoinsDisplay');
     const rewardAmount = document.getElementById('rewardAmount');
@@ -1176,8 +1375,7 @@
     }
 
     function updateTimers() {
-        if (!giftsPage.classList.contains('open')) return;
-
+        if (!pages.gifts.classList.contains('open')) return;
         const now = Date.now();
         for (let i = 1; i <= 3; i++) {
             const card = document.getElementById(`gift${i}`);
@@ -1187,11 +1385,9 @@
             if (timeLeft > 0) {
                 card.classList.add('disabled');
                 timerEl.style.display = 'block';
-                
                 const h = Math.floor(timeLeft / (1000 * 60 * 60));
                 const m = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
                 const s = Math.floor((timeLeft % (1000 * 60)) / 1000);
-                
                 timerEl.textContent = `Wait: ${h > 0 ? h + 'h ' : ''}${m}m ${s}s`;
             } else {
                 card.classList.remove('disabled');
@@ -1199,31 +1395,19 @@
             }
         }
     }
-
     setInterval(updateTimers, 1000);
 
-    openGifts.addEventListener('click', () => {
+    document.getElementById('openGifts').addEventListener('click', () => {
         closeAllPages();
-        if (!activeAccountId) {
-            loginPage.classList.add('open');
-            closeMobileMenu();
-            return;
-        }
-        loadUserData();
-        updateTimers();
-        giftsPage.classList.add('open');
-        closeMobileMenu();
+        if (!activeAccountId) { pages.login.classList.add('open'); closeMobileMenu(); return; }
+        loadUserData(); updateTimers(); pages.gifts.classList.add('open'); closeMobileMenu();
     });
 
-    // Открытие подарков по клику на глобальные монеты
     document.getElementById('globalCoins').addEventListener('click', () => {
         if (activeAccountId) {
-            closeAllPages();
-            loadUserData();
-            updateTimers();
-            giftsPage.classList.add('open');
+            closeAllPages(); loadUserData(); updateTimers(); pages.gifts.classList.add('open');
         } else {
-            loginPage.classList.add('open');
+            pages.login.classList.add('open');
         }
     });
 
@@ -1238,36 +1422,46 @@
 
             setTimeout(() => {
                 card.classList.remove('opening');
-                
-                let reward = 0;
-                let cooldownTime = 0;
+                let reward = 0, cooldownTime = 0;
                 const roll = Math.random() * 100;
-
-                if (i === 1) {
-                    reward = (roll <= 2) ? 4 : Math.floor(Math.random() * 3) + 1;
-                    cooldownTime = 60 * 60 * 1000;
-                } else if (i === 2) {
-                    reward = (roll <= 2) ? 16 : Math.floor(Math.random() * 13) + 3;
-                    cooldownTime = 12 * 60 * 60 * 1000;
-                } else if (i === 3) {
-                    reward = (roll <= 2) ? 100 : Math.floor(Math.random() * 90) + 10;
-                    cooldownTime = 24 * 60 * 60 * 1000;
-                }
+                if (i === 1) { reward = (roll <= 2) ? 4 : Math.floor(Math.random() * 3) + 1; cooldownTime = 60 * 60 * 1000; }
+                else if (i === 2) { reward = (roll <= 2) ? 16 : Math.floor(Math.random() * 13) + 3; cooldownTime = 12 * 60 * 60 * 1000; }
+                else if (i === 3) { reward = (roll <= 2) ? 100 : Math.floor(Math.random() * 90) + 10; cooldownTime = 24 * 60 * 60 * 1000; }
 
                 coins += reward;
                 cooldowns[i] = now + cooldownTime;
-                saveUserData();
-                updateCoinsDisplay();
-                updateTimers();
-
+                saveUserData(); updateCoinsDisplay(); updateTimers();
                 rewardAmount.textContent = reward;
                 rewardModal.classList.add('open');
             }, 1000);
         });
     }
+    document.getElementById('closeRewardBtn').addEventListener('click', () => { rewardModal.classList.remove('open'); });
 
-    document.getElementById('closeRewardBtn').addEventListener('click', () => {
-        rewardModal.classList.remove('open');
+    // Support Submit
+    document.getElementById('submitSupportBtn').addEventListener('click', () => {
+        const text = document.getElementById('supportText').value.trim();
+        if (text) {
+            document.getElementById('supportText').value = '';
+            alert('Complaint submitted successfully.');
+            closeAllPages();
+        } else {
+            alert('Please write your complaint first.');
+        }
+    });
+
+    // Выход из аккаунтов (Свитчер)
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        activeAccountId = null;
+        localStorage.removeItem('activeAccountId');
+        updateMainAvatar();
+        pages.switcher.classList.remove('open');
+    });
+    document.getElementById('switcherLoginBtn').addEventListener('click', () => {
+        pages.switcher.classList.remove('open');
+        pages.login.classList.add('open');
+        document.getElementById('loginForm').reset();
+        document.getElementById('usernameInput').focus();
     });
 
     // ИНИЦИАЛИЗАЦИЯ
