@@ -170,15 +170,6 @@
     }
     .mobile-overlay.open { opacity: 1; pointer-events: auto; }
 
-    .close-panel-btn {
-        display: none; position: absolute; top: 15px; right: 15px;
-        width: 40px; height: 40px; border-radius: 50%;
-        background: transparent; border: none; color: var(--panel-text);
-        font-size: 28px; cursor: pointer; z-index: 220;
-        display: flex; align-items: center; justify-content: center;
-    }
-    .close-panel-btn:active { background: var(--panel-hover); }
-
     /* =========================================
        ГЛАВНАЯ СТРАНИЦА (МАГАЗИН)
        ========================================= */
@@ -272,7 +263,6 @@
     .primary-btn:hover { opacity: 0.92; }
     .primary-btn:active { transform: scale(0.98); }
 
-    /* Нажимной текст (для ссылок и Log Out from all accounts) */
     .text-link-btn {
         background: transparent;
         border: none;
@@ -336,7 +326,6 @@
     .screen-dimmer { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 106; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
     .screen-dimmer.active { opacity: 1; }
 
-    /* Формы (Login, Sign-up, Switcher) */
     .login-box, .switcher-box { width: 100%; max-width: 440px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transform: translateY(20px); transition: transform 0.4s ease; }
     .login-page.open .login-box, .signup-page.open .login-box, .switcher-page.open .switcher-box { transform: translateY(0); }
     .login-title { font-size: 28px; font-weight: bold; text-align: center; margin-bottom: 25px; background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; transition: --logo-c1 0.6s ease, --logo-c2 0.6s ease; }
@@ -346,7 +335,6 @@
     .error-msg { color: #ff4d4d; font-size: 13px; text-align: center; margin-top: 15px; display: none; font-weight: 500; }
     .error-msg.show { display: block; }
 
-    /* Стили списка аккаунтов (широкие и низкие кнопки) */
     .accounts-list {
         display: flex;
         flex-direction: column;
@@ -367,66 +355,20 @@
         cursor: pointer;
         transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
     }
-    .account-item:hover {
-        border-color: var(--logo-c1);
-        background: var(--panel-hover);
-    }
-    .account-item:active {
-        transform: scale(0.99);
-    }
-    .account-item.active {
-        border-color: var(--logo-c1);
-        box-shadow: 0 2px 10px rgba(138, 43, 226, 0.15);
-    }
-    .account-avatar-small {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        overflow: hidden;
-        flex-shrink: 0;
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .account-avatar-small svg, .account-avatar-small img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-    .account-name-wrap {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-grow: 1;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-    .account-name {
-        font-size: 15px;
-        font-weight: 600;
-        color: var(--text-color);
-    }
-    .account-id-badge {
-        font-size: 13px;
-        opacity: 0.55;
-        color: var(--text-color);
-    }
-    .account-actions {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        align-items: center;
-    }
+    .account-item:hover { border-color: var(--logo-c1); background: var(--panel-hover); }
+    .account-item:active { transform: scale(0.99); }
+    .account-item.active { border-color: var(--logo-c1); box-shadow: 0 2px 10px rgba(138, 43, 226, 0.15); }
+    .account-avatar-small { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--card-bg); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
+    .account-avatar-small svg, .account-avatar-small img { width: 100%; height: 100%; object-fit: cover; }
+    .account-name-wrap { display: flex; align-items: center; gap: 6px; flex-grow: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .account-name { font-size: 15px; font-weight: 600; color: var(--text-color); }
+    .account-id-badge { font-size: 13px; opacity: 0.55; color: var(--text-color); }
+    .account-actions { display: flex; flex-direction: column; gap: 12px; align-items: center; }
 
-    /* Чекбоксы для Sign-up */
     .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; text-align: left; }
     .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--logo-c1); }
     .checkbox-group label { font-size: 13px; opacity: 0.8; cursor: pointer; }
 
-    /* Profile Page - СДЕЛАН ШИРЕ (max-width: 800px) */
     .profile-page { flex-direction: column; padding: 100px 20px 40px 20px; display: block; overflow-y: auto; }
     .profile-box { width: 100%; max-width: 800px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 45px 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(20px); }
     .profile-header { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; }
@@ -450,7 +392,6 @@
     .stat-row span:last-child { font-weight: bold; color: var(--logo-c1); }
     .logout-profile-btn { background: #ff4d4d; margin-top: 10px; }
 
-    /* Confirm Page */
     .confirm-container { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 360px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); backdrop-filter: blur(20px); }
     .avatar-circle { width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 3px solid var(--logo-c1); background: var(--bg-color); }
     .avatar-circle svg, .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
@@ -461,15 +402,118 @@
     /* Friends Page */
     .friends-page { flex-direction: column; display: block; padding: 100px 20px 40px 20px; overflow-y: auto; }
     .friends-box { width: 100%; max-width: 600px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(20px); }
-    .search-bar { margin-bottom: 25px; }
+    .search-bar { margin-bottom: 20px; }
     .search-bar input { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-color); font-size: 16px; outline: none; }
     .search-bar input:focus { border-color: var(--logo-c1); }
-    .friends-list-container { display: flex; flex-direction: column; gap: 10px; }
-    .friend-item { display: flex; align-items: center; gap: 15px; padding: 12px 20px; border-radius: 14px; background: var(--bg-color); border: 1px solid var(--card-border); }
-    .friend-avatar { width: 40px; height: 40px; border-radius: 50%; background: #2c2f33; overflow: hidden; }
-    .friend-avatar svg { width: 100%; height: 100%; }
+    .friends-list-container { display: flex; flex-direction: column; gap: 10px; min-height: 140px; margin-bottom: 20px; }
+    .friend-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 14px; background: var(--bg-color); border: 1px solid var(--card-border); }
+    .friend-avatar { width: 40px; height: 40px; border-radius: 50%; background: #2c2f33; overflow: hidden; flex-shrink: 0; }
+    .friend-avatar svg, .friend-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .friend-name { font-size: 16px; font-weight: 600; }
     .friend-id { font-size: 12px; opacity: 0.5; }
+    .empty-msg { text-align: center; opacity: 0.5; padding: 40px 0; font-size: 15px; }
+
+    .friends-tabs {
+        display: flex;
+        gap: 8px;
+        border-top: 1px solid var(--card-border);
+        padding-top: 15px;
+    }
+    .friend-tab {
+        flex: 1;
+        padding: 12px 6px;
+        border-radius: 10px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-color);
+        color: var(--text-color);
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    .friend-tab.active {
+        background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2));
+        color: white;
+        border-color: transparent;
+    }
+    .friend-tab:hover:not(.active) { background: var(--panel-hover); }
+
+    /* Кнопка "+" добавить друга */
+    .add-friend-btn {
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--bg-color);
+        border: 2px solid var(--logo-c1);
+        color: var(--logo-c1);
+        cursor: pointer;
+        font-size: 22px; font-weight: bold;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+        line-height: 1;
+    }
+    .add-friend-btn:hover { background: var(--logo-c1); color: white; }
+
+    /* Полукруглый загрузчик (отправленная заявка) */
+    .req-loader {
+        width: 34px; height: 34px;
+        position: relative;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    .req-loader::before {
+        content: "";
+        position: absolute; inset: 0;
+        border-radius: 50%;
+        border: 3px solid transparent;
+        border-bottom-color: var(--logo-c1);
+        border-left-color: var(--logo-c1);
+        transition: opacity 0.2s;
+    }
+    .req-loader.spin-once::before { animation: reqSpin 0.9s linear; }
+    @keyframes reqSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(720deg); }
+    }
+    .req-loader .cancel-x {
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0; transition: opacity 0.2s;
+        font-size: 20px; color: #ff4d4d; font-weight: bold;
+        z-index: 2;
+    }
+    .req-loader:hover .cancel-x { opacity: 1; }
+    .req-loader:hover::before { opacity: 0.15; }
+
+    /* Кнопка "принять" */
+    .accept-btn {
+        width: 34px; height: 34px; border-radius: 50%;
+        background: transparent;
+        border: 2px solid var(--logo-c1);
+        color: var(--logo-c1);
+        box-shadow: 0 0 10px var(--logo-c1);
+        cursor: pointer;
+        font-size: 16px; font-weight: bold;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+    }
+    .accept-btn:hover { background: var(--logo-c1); color: white; }
+
+    /* Кнопка "отклонить" / "удалить" */
+    .reject-btn {
+        width: 34px; height: 34px; border-radius: 50%;
+        background: transparent;
+        border: 2px solid #ff4d4d;
+        color: #ff4d4d;
+        cursor: pointer;
+        font-size: 16px; font-weight: bold;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+    }
+    .reject-btn:hover { background: #ff4d4d; color: white; }
 
     /* Success Page */
     .success-page { z-index: 115; flex-direction: column; background: var(--bg-color); }
@@ -486,7 +530,6 @@
     .success-subtitle { font-size: 16px; color: var(--text-color); opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease 1.1s, transform 0.5s ease 1.1s; }
     .success-page.open .success-title, .success-page.open .success-subtitle { opacity: 1; transform: translateY(0); }
 
-    /* Модалки */
     .checkout-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
     .checkout-modal.open { opacity: 1; pointer-events: auto; }
     .checkout-content { background: var(--bg-color); padding: 40px; border-radius: 24px; text-align: center; width: 100%; max-width: 400px; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
@@ -498,7 +541,6 @@
     .checkout-title { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
     .checkout-desc { font-size: 14px; opacity: 0.7; }
 
-    /* Support & Gifts */
     .support-box { width: 100%; max-width: 600px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); display: flex; flex-direction: column; gap: 20px; }
     .support-header { display: flex; align-items: center; gap: 15px; }
     .support-avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--logo-c1); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
@@ -546,7 +588,6 @@
         .hover-zone { display: none; }
         .side-panel { width: 85vw; max-width: 320px; padding-top: 70px; }
         .mobile-overlay.open { display: block; }
-        .close-panel-btn { display: flex; }
 
         .top-right-controls { top: 15px; right: 15px; gap: 8px; }
         .control-btn { width: 48px; height: 48px; }
@@ -607,6 +648,7 @@
         .global-coins { top: 12px; right: 65px; padding: 4px 10px; font-size: 12px; }
         .shop-widget { padding: 15px; }
         .primary-btn { padding: 15px; font-size: 16px; }
+        .friend-tab { font-size: 12px; padding: 10px 4px; }
     }
 </style>
 </head>
@@ -657,9 +699,8 @@
     <div class="hover-zone" id="hoverZone"></div>
     <div class="screen-dimmer" id="screenDimmer"></div>
 
-    <!-- Боковая панель -->
+    <!-- Боковая панель (без крестика) -->
     <aside class="side-panel" id="sidePanel">
-        <button class="close-panel-btn" id="closePanelBtn">&times;</button>
         <div class="panel-header">Menu</div>
         <ul class="panel-menu">
             <li><button class="settings-toggle" id="navHome"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</button></li>
@@ -726,7 +767,7 @@
         </div>
     </div>
 
-    <!-- СТРАНИЦА ПРОФИЛЯ (ШИРОКИЙ GUI) -->
+    <!-- СТРАНИЦА ПРОФИЛЯ -->
     <div class="page-overlay profile-page" id="profilePage">
         <div class="profile-box">
             <div class="profile-header">
@@ -752,7 +793,7 @@
                 <div class="stat-row"><span>Current theme:</span> <span id="statTheme">Standart</span></div>
                 <div class="stat-row"><span>Friends:</span> <span id="statFriends">0</span></div>
             </div>
-            <button class="primary-btn logout-profile-btn" id="logoutProfileBtn">Log Out</button>
+            <button class="primary-btn logout-profile-btn" id="deleteAccountBtn">Delete Account</button>
         </div>
     </div>
     <input type="file" id="avatarUpload" accept="image/*" style="display:none;">
@@ -761,11 +802,14 @@
     <div class="page-overlay friends-page" id="friendsPage">
         <div class="friends-box">
             <h1 class="settings-title">Friends</h1>
-            <div class="search-bar">
+            <div class="search-bar" id="searchBar">
                 <input type="text" id="friendSearch" placeholder="Find by ID">
             </div>
-            <div class="friends-list-container" id="friendsListContainer">
-                <div class="spinner" style="margin: 40px auto;"></div>
+            <div class="friends-list-container" id="friendsListContainer"></div>
+            <div class="friends-tabs">
+                <button class="friend-tab active" data-tab="search">Search</button>
+                <button class="friend-tab" data-tab="requests">Requests</button>
+                <button class="friend-tab" data-tab="friends">Friends</button>
             </div>
         </div>
     </div>
@@ -932,9 +976,20 @@
         'test': `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#4a235a"/><rect x="30" y="60" width="40" height="40" rx="8" fill="#e74c3c"/><rect x="25" y="20" width="50" height="40" rx="10" fill="#f1c40f"/><rect x="40" y="30" width="6" height="10" fill="#000000"/><rect x="54" y="30" width="6" height="10" fill="#000000"/><path d="M 40 45 Q 50 52 60 45" stroke="#000000" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
     };
 
+    // Пул "других пользователей" для поиска
+    const MOCK_USERS = [
+        { id: "ID43892", name: "BuilderPro", avatar: AVATARS['admin'] },
+        { id: "ID99821", name: "NoobMaster", avatar: AVATARS['test'] },
+        { id: "ID11223", name: "RobloxFan", avatar: AVATARS['admin'] },
+        { id: "ID55555", name: "PixelKnight", avatar: AVATARS['test'] },
+        { id: "ID77777", name: "ShadowGamer", avatar: AVATARS['admin'] },
+        { id: "ID12345", name: "LuckyStrike", avatar: AVATARS['test'] }
+    ];
+
     let savedAccounts = JSON.parse(localStorage.getItem('savedAccounts')) || [];
     let activeAccountId = localStorage.getItem('activeAccountId') || null;
     let tempAccountForConfirmation = null;
+    let currentFriendsTab = 'search';
 
     // Время на сайте
     let firstVisit = localStorage.getItem('firstVisit');
@@ -965,7 +1020,6 @@
 
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileOverlay = document.getElementById('mobileOverlay');
-    const closePanelBtn = document.getElementById('closePanelBtn');
 
     mobileMenuBtn.addEventListener('click', () => {
         sidePanel.classList.add('open');
@@ -979,7 +1033,6 @@
         document.body.classList.remove('panel-open');
     }
     mobileOverlay.addEventListener('click', closeMobileMenu);
-    closePanelBtn.addEventListener('click', closeMobileMenu);
 
     // --- СТРАНИЦЫ ---
     const pages = {
@@ -1135,7 +1188,6 @@
             checkoutTitle.textContent = 'Purchase Successful!';
             checkoutDesc.textContent = `You have bought ${amount} R$. (Demo)`;
             
-            // Сохраняем статистику покупок
             if (activeAccountId) {
                 let totalRobux = parseInt(localStorage.getItem(`robux_${activeAccountId}`)) || 0;
                 totalRobux += parseInt(amount);
@@ -1165,7 +1217,6 @@
         updateCoinsDisplay();
     }
 
-    // Рендер списка аккаунтов в стиле широких и низких кнопок: [Круглый аватар] Ник (ID: ...)
     function renderAccountsList() {
         const list = document.getElementById('accountsList');
         list.innerHTML = '';
@@ -1355,8 +1406,8 @@
         const hrs = Math.floor(mins / 60);
         document.getElementById('statTime').textContent = `${hrs}h ${mins % 60}m`;
 
-        const friendsCount = 5;
-        document.getElementById('statFriends').textContent = friendsCount;
+        const fdata = getFriendsData(activeAccountId);
+        document.getElementById('statFriends').textContent = fdata.friends.length;
     }
 
     document.getElementById('profileAvatarWrap').addEventListener('click', () => {
@@ -1393,192 +1444,179 @@
         }
     });
 
-    document.getElementById('logoutProfileBtn').addEventListener('click', () => {
-        activeAccountId = null;
+    // --- УДАЛЕНИЕ АККАУНТА ---
+    document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+        if (!activeAccountId) return;
+        if (!confirm("Are you sure you want to delete this account? This action cannot be undone.")) return;
+        const accId = activeAccountId;
+        // Очищаем все данные аккаунта
+        ['friends', 'outgoing', 'incoming', 'coins', 'gift1', 'gift2', 'gift3', 'robux'].forEach(k => {
+            localStorage.removeItem(`${k}_${accId}`);
+        });
+        savedAccounts = savedAccounts.filter(a => a.id !== accId);
+        localStorage.setItem('savedAccounts', JSON.stringify(savedAccounts));
         localStorage.removeItem('activeAccountId');
+        activeAccountId = null;
         updateMainAvatar();
         closeAllPages();
-        pages.login.classList.add('open');
-    });
-
-    // --- ДРУЗЬЯ ---
-    document.getElementById('navFriends').addEventListener('click', () => {
-        closeAllPages();
-        if (!activeAccountId) {
-            pages.login.classList.add('open');
-        } else {
-            pages.friends.classList.add('open');
-            loadFriends();
-        }
-        closeMobileMenu();
-    });
-
-    function loadFriends() {
-        const container = document.getElementById('friendsListContainer');
-        container.innerHTML = '<div class="spinner" style="margin: 40px auto;"></div>';
-        
-        setTimeout(() => {
-            container.innerHTML = '';
-            const mockFriends = [
-                { name: "BuilderPro", id: "ID43892" },
-                { name: "NoobMaster", id: "ID99821" },
-                { name: "RobloxFan", id: "ID11223" },
-                { name: "Admin", id: "ID1" }
-            ];
-            mockFriends.forEach(f => {
-                const el = document.createElement('div');
-                el.className = 'friend-item';
-                el.innerHTML = `
-                    <div class="friend-avatar">${AVATARS['admin']}</div>
-                    <div>
-                        <div class="friend-name">${f.name}</div>
-                        <div class="friend-id">${f.id}</div>
-                    </div>
-                `;
-                container.appendChild(el);
-            });
-        }, 1500);
-    }
-
-    document.getElementById('friendSearch').addEventListener('input', (e) => {
-        const val = e.target.value.toLowerCase();
-        document.querySelectorAll('.friend-item').forEach(item => {
-            const name = item.querySelector('.friend-name').textContent.toLowerCase();
-            const id = item.querySelector('.friend-id').textContent.toLowerCase();
-            if (name.includes(val) || id.includes(val)) {
-                item.style.display = 'flex';
-            } else {
-                item.style.display = 'none';
-            }
-        });
-    });
-
-    // --- ГИФТЫ ---
-    const rewardModal = document.getElementById('rewardModal');
-    const globalCoinsDisplay = document.getElementById('globalCoinsDisplay');
-    const rewardAmount = document.getElementById('rewardAmount');
-
-    let coins = 0;
-    let cooldowns = { 1: 0, 2: 0, 3: 0 };
-
-    function loadUserData() {
-        if (!activeAccountId) return;
-        coins = parseInt(localStorage.getItem(`coins_${activeAccountId}`)) || 0;
-        cooldowns[1] = parseInt(localStorage.getItem(`gift1_${activeAccountId}`)) || 0;
-        cooldowns[2] = parseInt(localStorage.getItem(`gift2_${activeAccountId}`)) || 0;
-        cooldowns[3] = parseInt(localStorage.getItem(`gift3_${activeAccountId}`)) || 0;
-        updateCoinsDisplay();
-    }
-
-    function updateCoinsDisplay() {
-        globalCoinsDisplay.textContent = coins;
-    }
-
-    function saveUserData() {
-        if (!activeAccountId) return;
-        localStorage.setItem(`coins_${activeAccountId}`, coins);
-        localStorage.setItem(`gift1_${activeAccountId}`, cooldowns[1]);
-        localStorage.setItem(`gift2_${activeAccountId}`, cooldowns[2]);
-        localStorage.setItem(`gift3_${activeAccountId}`, cooldowns[3]);
-    }
-
-    function updateTimers() {
-        if (!pages.gifts.classList.contains('open')) return;
-        const now = Date.now();
-        for (let i = 1; i <= 3; i++) {
-            const card = document.getElementById(`gift${i}`);
-            const timerEl = document.getElementById(`timer${i}`);
-            const timeLeft = cooldowns[i] - now;
-
-            if (timeLeft > 0) {
-                card.classList.add('disabled');
-                timerEl.style.display = 'block';
-                const h = Math.floor(timeLeft / (1000 * 60 * 60));
-                const m = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-                const s = Math.floor((timeLeft % (1000 * 60)) / 1000);
-                timerEl.textContent = `Wait: ${h > 0 ? h + 'h ' : ''}${m}m ${s}s`;
-            } else {
-                card.classList.remove('disabled');
-                timerEl.style.display = 'none';
-            }
-        }
-    }
-    setInterval(updateTimers, 1000);
-
-    document.getElementById('openGifts').addEventListener('click', () => {
-        closeAllPages();
-        if (!activeAccountId) { pages.login.classList.add('open'); closeMobileMenu(); return; }
-        loadUserData(); updateTimers(); pages.gifts.classList.add('open'); closeMobileMenu();
-    });
-
-    document.getElementById('globalCoins').addEventListener('click', () => {
-        if (activeAccountId) {
-            closeAllPages(); loadUserData(); updateTimers(); pages.gifts.classList.add('open');
-        } else {
-            pages.login.classList.add('open');
-        }
-    });
-
-    for (let i = 1; i <= 3; i++) {
-        document.getElementById(`gift${i}`).addEventListener('click', () => {
-            if (!activeAccountId) return;
-            const now = Date.now();
-            if (cooldowns[i] > now) return;
-
-            const card = document.getElementById(`gift${i}`);
-            card.classList.add('opening');
-
-            setTimeout(() => {
-                card.classList.remove('opening');
-                let reward = 0, cooldownTime = 0;
-                const roll = Math.random() * 100;
-                if (i === 1) { reward = (roll <= 2) ? 4 : Math.floor(Math.random() * 3) + 1; cooldownTime = 60 * 60 * 1000; }
-                else if (i === 2) { reward = (roll <= 2) ? 16 : Math.floor(Math.random() * 13) + 3; cooldownTime = 12 * 60 * 60 * 1000; }
-                else if (i === 3) { reward = (roll <= 2) ? 100 : Math.floor(Math.random() * 90) + 10; cooldownTime = 24 * 60 * 60 * 1000; }
-
-                coins += reward;
-                cooldowns[i] = now + cooldownTime;
-                saveUserData(); updateCoinsDisplay(); updateTimers();
-                rewardAmount.textContent = reward;
-                rewardModal.classList.add('open');
-            }, 1000);
-        });
-    }
-    document.getElementById('closeRewardBtn').addEventListener('click', () => { rewardModal.classList.remove('open'); });
-
-    // Support Submit
-    document.getElementById('submitSupportBtn').addEventListener('click', () => {
-        const text = document.getElementById('supportText').value.trim();
-        if (text) {
-            document.getElementById('supportText').value = '';
-            alert('Complaint submitted successfully.');
-            closeAllPages();
-        } else {
-            alert('Please write your complaint first.');
-        }
-    });
-
-    // Выход из всех аккаунтов (Свитчер)
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-        activeAccountId = null;
-        savedAccounts = [];
-        localStorage.removeItem('activeAccountId');
-        localStorage.removeItem('savedAccounts');
-        updateMainAvatar();
-        pages.switcher.classList.remove('open');
-        pages.login.classList.add('open');
-    });
-    
-    document.getElementById('switcherLoginBtn').addEventListener('click', () => {
-        pages.switcher.classList.remove('open');
         pages.login.classList.add('open');
         document.getElementById('loginForm').reset();
-        document.getElementById('usernameInput').focus();
     });
 
-    // ИНИЦИАЛИЗАЦИЯ
-    updateMainAvatar();
-</script>
+    // --- СИСТЕМА ДРУЗЕЙ ---
+    function getUserById(id) {
+        return MOCK_USERS.find(u => u.id === id) || { id, name: id, avatar: AVATARS['admin'] };
+    }
 
-</body>
-</html>
+    function getFriendsData(accId) {
+        return {
+            friends: JSON.parse(localStorage.getItem(`friends_${accId}`)) || [],
+            outgoing: JSON.parse(localStorage.getItem(`outgoing_${accId}`)) || [],
+            incoming: JSON.parse(localStorage.getItem(`incoming_${accId}`)) || []
+        };
+    }
+
+    function saveFriendsData(accId, data) {
+        localStorage.setItem(`friends_${accId}`, JSON.stringify(data.friends));
+        localStorage.setItem(`outgoing_${accId}`, JSON.stringify(data.outgoing));
+        localStorage.setItem(`incoming_${accId}`, JSON.stringify(data.incoming));
+    }
+
+    function seedIncoming(accId) {
+        if (localStorage.getItem(`incoming_${accId}`) === null) {
+            localStorage.setItem(`incoming_${accId}`, JSON.stringify(["ID55555", "ID77777"]));
+        }
+        if (localStorage.getItem(`outgoing_${accId}`) === null) {
+            localStorage.setItem(`outgoing_${accId}`, JSON.stringify([]));
+        }
+        if (localStorage.getItem(`friends_${accId}`) === null) {
+            localStorage.setItem(`friends_${accId}`, JSON.stringify([]));
+        }
+    }
+
+    function createUserItem(user, type) {
+        const el = document.createElement('div');
+        el.className = 'friend-item';
+
+        let actionHtml = '';
+        if (type === 'search') {
+            actionHtml = `<button class="add-friend-btn" title="Add friend">+</button>`;
+        } else if (type === 'outgoing') {
+            actionHtml = `<div class="req-loader" title="Cancel request"><span class="cancel-x">×</span></div>`;
+        } else if (type === 'incoming') {
+            actionHtml = `
+                <button class="accept-btn" title="Accept">✓</button>
+                <button class="reject-btn" title="Reject">×</button>
+            `;
+        } else if (type === 'friend') {
+            actionHtml = `<button class="reject-btn" title="Remove friend">×</button>`;
+        }
+
+        el.innerHTML = `
+            <div class="friend-avatar">${user.avatar}</div>
+            <div style="flex-grow:1; overflow:hidden;">
+                <div class="friend-name">${user.name}</div>
+                <div class="friend-id">${user.id}</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-shrink:0;">${actionHtml}</div>
+        `;
+
+        if (type === 'search') {
+            el.querySelector('.add-friend-btn').addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                const data = getFriendsData(activeAccountId);
+                if (!data.outgoing.includes(user.id)) {
+                    data.outgoing.push(user.id);
+                    saveFriendsData(activeAccountId, data);
+                    // Заменяем "+" на loader с однократной прокруткой
+                    const btn = el.querySelector('.add-friend-btn');
+                    const loader = document.createElement('div');
+                    loader.className = 'req-loader spin-once';
+                    loader.title = 'Cancel request';
+                    loader.innerHTML = '<span class="cancel-x">×</span>';
+                    loader.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        cancelRequest(user.id);
+                    });
+                    btn.replaceWith(loader);
+                }
+            });
+        } else if (type === 'outgoing') {
+            el.querySelector('.req-loader').addEventListener('click', (e) => {
+                e.stopPropagation();
+                cancelRequest(user.id);
+            });
+        } else if (type === 'incoming') {
+            el.querySelector('.accept-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                acceptRequest(user.id);
+            });
+            el.querySelector('.reject-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                rejectRequest(user.id);
+            });
+        } else if (type === 'friend') {
+            el.querySelector('.reject-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                removeFriend(user.id);
+            });
+        }
+        return el;
+    }
+
+    function renderFriendsList() {
+        if (!activeAccountId) return;
+        const container = document.getElementById('friendsListContainer');
+        const data = getFriendsData(activeAccountId);
+        container.innerHTML = '';
+
+        if (currentFriendsTab === 'search') {
+            const searchVal = document.getElementById('friendSearch').value.toLowerCase().trim();
+            let users = MOCK_USERS.filter(u =>
+                u.id !== activeAccountId &&
+                !data.friends.includes(u.id) &&
+                !data.outgoing.includes(u.id) &&
+                !data.incoming.includes(u.id)
+            );
+            if (searchVal) {
+                users = users.filter(u =>
+                    u.name.toLowerCase().includes(searchVal) ||
+                    u.id.toLowerCase().includes(searchVal)
+                );
+            }
+            if (users.length === 0) {
+                container.innerHTML = '<div class="empty-msg">No users found</div>';
+                return;
+            }
+            users.forEach(u => container.appendChild(createUserItem(u, 'search')));
+        } else if (currentFriendsTab === 'requests') {
+            const incomingUsers = data.incoming.map(getUserById);
+            const outgoingUsers = data.outgoing.map(getUserById);
+            if (incomingUsers.length === 0 && outgoingUsers.length === 0) {
+                container.innerHTML = '<div class="empty-msg">No requests</div>';
+                return;
+            }
+            incomingUsers.forEach(u => container.appendChild(createUserItem(u, 'incoming')));
+            outgoingUsers.forEach(u => container.appendChild(createUserItem(u, 'outgoing')));
+        } else if (currentFriendsTab === 'friends') {
+            const friendUsers = data.friends.map(getUserById);
+            if (friendUsers.length === 0) {
+                container.innerHTML = '<div class="empty-msg">No friends yet</div>';
+                return;
+            }
+            friendUsers.forEach(u => container.appendChild(createUserItem(u, 'friend')));
+        }
+    }
+
+    function cancelRequest(id) {
+        const data = getFriendsData(activeAccountId);
+        data.outgoing = data.outgoing.filter(x => x !== id);
+        saveFriendsData(activeAccountId, data);
+        renderFriendsList();
+    }
+
+    function acceptRequest(id) {
+        const data = getFriendsData(activeAccountId);
+        data.incoming = data.incoming.filter(x => x !== id);
+        if (!data.friends.includes(id)) data.friends.push(id);
+        saveFriendsData(activeAccountId
