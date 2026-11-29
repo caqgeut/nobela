@@ -445,6 +445,59 @@
         .user-info-robux { font-size: 12px; }
         .user-info-avatar { width: 36px; height: 36px; }
     }
+
+    /* =========================================
+       СНЕЖНЫЕ ЭФФЕКТЫ (ИЗ ВАШЕЙ КАРТИНКИ)
+       ========================================= */
+    /* Убедитесь, что картинка сохранена как snow.png в папке с index.html */
+    .snow-decor {
+        position: relative !important;
+        overflow: visible !important;
+    }
+    .snow-decor::before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        background-image: url('snow.png');
+        background-repeat: no-repeat;
+        z-index: 100;
+        filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.15));
+    }
+
+    /* 1. Длинные сосульки (верхний левый угол) — для боковой панели */
+    .snow-icicles::before {
+        top: 0; left: 0; width: 100%; height: 40px;
+        background-position: 0% 0%;
+        background-size: 300% 300%;
+    }
+
+    /* 2. Маленький сугроб (верхний правый) — для кнопок */
+    .snow-btn::before {
+        top: -12px; left: 10%; width: 80%; height: 25px;
+        background-position: 100% 0%;
+        background-size: 400% 400%;
+    }
+
+    /* 3. Длинные сосульки с каплями (по центру) — для карточек */
+    .snow-card::before {
+        top: -15px; left: -2%; width: 104%; height: 35px;
+        background-position: 0% 33%;
+        background-size: 100% 300%;
+    }
+
+    /* 4. Волнистый сугроб (средний правый) — для модальных окон */
+    .snow-modal::before {
+        top: -15px; left: 10%; width: 80%; height: 35px;
+        background-position: 100% 50%;
+        background-size: 200% 300%;
+    }
+
+    /* 5. Толстый сугроб (нижний) — для крупных фреймов */
+    .snow-frame::before {
+        top: -15px; left: 0; width: 100%; height: 35px;
+        background-position: 0% 100%;
+        background-size: 100% 300%;
+    }
 </style>
 </head>
 <body class="theme-standart">
@@ -480,7 +533,7 @@
     <div class="hover-zone" id="hoverZone"></div>
     <div class="screen-dimmer" id="screenDimmer"></div>
 
-    <aside class="side-panel" id="sidePanel">
+    <aside class="side-panel snow-decor snow-icicles" id="sidePanel">
         <div class="panel-header">Menu</div>
         <ul class="panel-menu">
             <li><button class="settings-toggle" id="navHome"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</button></li>
@@ -496,7 +549,7 @@
 
     <!-- ГЛАВНАЯ -->
     <div class="main-content">
-        <div class="user-info-card" id="userInfoCard" style="display:none;">
+        <div class="user-info-card snow-decor snow-frame" id="userInfoCard" style="display:none;">
             <div class="user-info-robux">Robux: <span id="userInfoRobux">0</span></div>
             <div class="user-info-avatar" id="userInfoAvatar"></div>
             <div class="user-info-text">
@@ -505,7 +558,7 @@
             </div>
         </div>
 
-        <div class="shop-widget">
+        <div class="shop-widget snow-decor snow-frame">
             <h1 class="shop-title">Buy Robux</h1>
             <div class="shop-subtitle">Set the amount or price to see the calculation</div>
             <div class="inputs-row">
@@ -536,13 +589,13 @@
                 </div>
             </div>
             <input type="range" id="robuxSlider" min="100" max="20000" step="1" value="1000">
-            <button class="primary-btn" id="buyBtn">Buy Now</button>
+            <button class="primary-btn snow-decor snow-btn" id="buyBtn">Buy Now</button>
         </div>
     </div>
 
     <!-- ПРОФИЛЬ -->
     <div class="page-overlay profile-page" id="profilePage">
-        <div class="profile-box">
+        <div class="profile-box snow-decor snow-card">
             <div class="profile-header">
                 <div class="profile-avatar-wrap" id="profileAvatarWrap">
                     <div class="profile-avatar" id="profileAvatar"></div>
@@ -566,14 +619,14 @@
                 <div class="stat-row"><span>Current theme:</span> <span id="statTheme">Standart</span></div>
                 <div class="stat-row"><span>Friends:</span> <span id="statFriends">0</span></div>
             </div>
-            <button class="primary-btn logout-profile-btn" id="deleteAccountBtn">Delete Account</button>
+            <button class="primary-btn logout-profile-btn snow-decor snow-btn" id="deleteAccountBtn">Delete Account</button>
         </div>
     </div>
     <input type="file" id="avatarUpload" accept="image/*" style="display:none;">
 
     <!-- ДРУЗЬЯ -->
     <div class="page-overlay friends-page" id="friendsPage">
-        <div class="friends-box">
+        <div class="friends-box snow-decor snow-card">
             <h1 class="settings-title">Friends</h1>
             <div class="search-bar" id="searchBar">
                 <input type="text" id="friendSearch" placeholder="Find by ID or name">
@@ -589,7 +642,7 @@
 
     <!-- РЕГИСТРАЦИЯ -->
     <div class="page-overlay signup-page" id="signupPage">
-        <div class="login-box">
+        <div class="login-box snow-decor snow-card">
             <div class="login-title">Sign Up</div>
             <form id="signupForm">
                 <div class="input-group">
@@ -599,7 +652,7 @@
                 </div>
                 <div class="checkbox-group"><input type="checkbox" id="agreeTerms" required><label for="agreeTerms">Check to agree to account creation</label></div>
                 <div class="checkbox-group"><input type="checkbox" id="notRobot" required><label for="notRobot">Confirm you are not a robot</label></div>
-                <button type="submit" class="primary-btn">Create</button>
+                <button type="submit" class="primary-btn snow-decor snow-btn">Create</button>
                 <div class="error-msg" id="signupError"></div>
             </form>
             <div style="text-align: center; margin-top: 15px;"><button class="text-link-btn" id="goToLoginBtn">Already have an account? Log In</button></div>
@@ -608,14 +661,14 @@
 
     <!-- SUPPORT -->
     <div class="page-overlay" id="supportPage">
-        <div class="support-box">
+        <div class="support-box snow-decor snow-card">
             <div class="support-header">
                 <div class="support-avatar" id="supportAvatar"></div>
                 <div class="support-username" id="supportUsername">Guest</div>
             </div>
             <h2 class="support-question">What are you complaining about?</h2>
             <textarea class="support-textarea" id="supportText" placeholder="complaint about NOBELA site"></textarea>
-            <button class="primary-btn" id="submitSupportBtn">Submit Complaint</button>
+            <button class="primary-btn snow-decor snow-btn" id="submitSupportBtn">Submit Complaint</button>
         </div>
     </div>
 
@@ -624,23 +677,23 @@
         <div class="gifts-container">
             <div class="gifts-header"><h1 class="settings-title" style="margin-bottom: 10px;">Gifts</h1></div>
             <div class="gifts-grid">
-                <div class="gift-card" id="gift1"><div class="gift-icon">🎁</div><div class="gift-title">Small Gift</div><div class="gift-reward-text">1 - 4 Coins</div><div class="gift-timer" id="timer1"></div></div>
-                <div class="gift-card" id="gift2"><div class="gift-icon">🎁</div><div class="gift-title">Medium Gift</div><div class="gift-reward-text">3 - 16 Coins</div><div class="gift-timer" id="timer2"></div></div>
-                <div class="gift-card" id="gift3"><div class="gift-icon">🎁</div><div class="gift-title">Big Gift</div><div class="gift-reward-text">10 - 100 Coins</div><div class="gift-timer" id="timer3"></div></div>
+                <div class="gift-card snow-decor snow-card" id="gift1"><div class="gift-icon">🎁</div><div class="gift-title">Small Gift</div><div class="gift-reward-text">1 - 4 Coins</div><div class="gift-timer" id="timer1"></div></div>
+                <div class="gift-card snow-decor snow-card" id="gift2"><div class="gift-icon">🎁</div><div class="gift-title">Medium Gift</div><div class="gift-reward-text">3 - 16 Coins</div><div class="gift-timer" id="timer2"></div></div>
+                <div class="gift-card snow-decor snow-card" id="gift3"><div class="gift-icon">🎁</div><div class="gift-title">Big Gift</div><div class="gift-reward-text">10 - 100 Coins</div><div class="gift-timer" id="timer3"></div></div>
             </div>
         </div>
     </div>
 
     <div class="reward-modal" id="rewardModal">
-        <div class="reward-content">
+        <div class="reward-content snow-decor snow-modal">
             <h2 class="reward-title">Congratulations!</h2>
             <div class="reward-coins"><div class="coin-icon" style="width: 40px; height: 40px;"></div>+ <span id="rewardAmount">0</span></div>
-            <button class="primary-btn" id="closeRewardBtn">Collect</button>
+            <button class="primary-btn snow-decor snow-btn" id="closeRewardBtn">Collect</button>
         </div>
     </div>
 
     <div class="checkout-modal" id="checkoutModal">
-        <div class="checkout-content">
+        <div class="checkout-content snow-decor snow-modal">
             <div class="spinner" id="checkoutSpinner"></div>
             <div class="checkout-success-icon" id="checkoutSuccessIcon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="checkout-title" id="checkoutTitle">Processing Payment...</div>
@@ -659,14 +712,14 @@
     </div>
 
     <div class="page-overlay login-page" id="loginPage">
-        <div class="login-box">
+        <div class="login-box snow-decor snow-card">
             <div class="login-title">Log In to Roblox</div>
             <form id="loginForm">
                 <div class="input-group">
                     <input type="text" id="usernameInput" placeholder="Login" autocomplete="off" required>
                     <input type="password" id="passwordInput" placeholder="Password" required>
                 </div>
-                <button type="submit" class="primary-btn">Log-In</button>
+                <button type="submit" class="primary-btn snow-decor snow-btn">Log-In</button>
                 <div class="error-msg" id="loginError">Incorrect login or password</div>
             </form>
             <div style="text-align: center; margin-top: 15px;"><button class="text-link-btn" id="goToSignupBtn">Don't have an account? Sign Up</button></div>
@@ -674,20 +727,20 @@
     </div>
 
     <div class="page-overlay confirm-page" id="confirmPage">
-        <div class="confirm-container">
+        <div class="confirm-container snow-decor snow-card">
             <div class="avatar-circle" id="confirmAvatar"></div>
-            <button class="confirm-login-btn" id="confirmLoginBtn">Log-In</button>
+            <button class="confirm-login-btn snow-decor snow-btn" id="confirmLoginBtn">Log-In</button>
             <button class="switch-account-btn" id="switchAccountBtn">If this is not your account, log in again</button>
         </div>
     </div>
 
     <div class="page-overlay switcher-page" id="switcherPage">
-        <div class="switcher-box">
+        <div class="switcher-box snow-decor snow-card">
             <div class="login-title">Accounts</div>
             <div class="accounts-list" id="accountsList"></div>
             <div class="account-actions">
-                <button class="primary-btn" id="switcherLoginBtn">Log-In</button>
-                <button class="primary-btn" id="addAccountBtn">Sign-Up</button>
+                <button class="primary-btn snow-decor snow-btn" id="switcherLoginBtn">Log-In</button>
+                <button class="primary-btn snow-decor snow-btn" id="addAccountBtn">Sign-Up</button>
                 <button class="text-link-btn danger" id="logoutBtn" style="margin-top: 6px;">Log out from all accounts</button>
             </div>
         </div>
@@ -1530,26 +1583,4 @@
         else alert('Please write your complaint first.');
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-        activeAccountId = null;
-        savedAccounts = [];
-        localStorage.removeItem('activeAccountId');
-        localStorage.removeItem('savedAccounts');
-        updateMainAvatar();
-        pages.switcher.classList.remove('open');
-        pages.login.classList.add('open');
-    });
-    document.getElementById('switcherLoginBtn').addEventListener('click', () => {
-        pages.switcher.classList.remove('open');
-        pages.login.classList.add('open');
-        document.getElementById('loginForm').reset();
-        document.getElementById('usernameInput').focus();
-    });
-
-    // ==== ИНИЦИАЛИЗАЦИЯ ====
-    if (activeAccountId) initFriendsData(activeAccountId);
-    updateMainAvatar();
-</script>
-
-</body>
-</html>
+    document.getElementById('logoutBtn').
