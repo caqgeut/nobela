@@ -5,35 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>NOBELA</title>
 <style>
+    /* ==== ССЫЛКИ НА ФОНЫ (ЗАМЕНИ НА СВОИ) ==== */
+    :root {
+        --bg-night: url('https://i.imgur.com/your-night-forest.jpg'); /* Сюда вставь 3-ю картинку */
+        --bg-day: url('https://i.imgur.com/your-night-forest.jpg'); /* Сюда тоже 3-ю, но мы ее осветлим фильтром */
+    }
+
     @property --logo-c1 { syntax: '<color>'; inherits: true; initial-value: #8a2be2; }
     @property --logo-c2 { syntax: '<color>'; inherits: true; initial-value: #c71585; }
 
     * { margin: 0; padding: 0; box-sizing: border-box;
-        transition: background-color 0.4s ease, color 0.4s ease;
+        transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
         user-select: none; -webkit-user-select: none;
         -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     input, select, textarea { user-select: text; -webkit-user-select: text; font-size: 16px !important; }
 
     :root {
-        --bg-color: #f5f5f5; --text-color: #1a1a1a;
-        --icon-stroke: #1a1a1a; --icon-fill: #ffffff;
-        --panel-bg: rgba(255, 255, 255, 0.95);
-        --panel-border: rgba(0, 0, 0, 0.08);
+        /* Дневной режим (светлый) */
+        --bg-color: #f0f8ff;
+        --text-color: #1a2a3a;
+        --icon-stroke: #1a2a3a; 
+        --icon-fill: #ffffff;
+        --panel-bg: rgba(235, 245, 255, 0.85); /* Светлый лед */
+        --panel-border: rgba(150, 180, 200, 0.4);
         --panel-shadow: rgba(0, 0, 0, 0.1);
-        --panel-text: #333333; --panel-hover: rgba(0, 0, 0, 0.05);
-        --card-bg: rgba(255, 255, 255, 0.6);
-        --card-border: rgba(0, 0, 0, 0.1);
+        --panel-text: #1a2a3a; 
+        --panel-hover: rgba(0, 0, 0, 0.05);
+        --card-bg: rgba(255, 255, 255, 0.7);
+        --card-border: rgba(150, 180, 200, 0.5);
+        --snow-color: #ffffff;
     }
+    
     body.dark-theme {
-        --bg-color: #0a0a0a; --text-color: #ffffff;
-        --icon-stroke: #ffffff; --icon-fill: #0a0a0a;
-        --panel-bg: rgba(20, 20, 20, 0.95);
-        --panel-border: rgba(255, 255, 255, 0.08);
-        --panel-shadow: rgba(0, 0, 0, 0.5);
-        --panel-text: #e0e0e0; --panel-hover: rgba(255, 255, 255, 0.08);
-        --card-bg: rgba(255, 255, 255, 0.05);
-        --card-border: rgba(255, 255, 255, 0.1);
+        /* Ночной режим (темный) */
+        --bg-color: #0b1320;
+        --text-color: #e0f0ff;
+        --icon-stroke: #e0f0ff; 
+        --icon-fill: #0b1320;
+        --panel-bg: rgba(20, 35, 55, 0.85); /* Темный лед (референс 2) */
+        --panel-border: rgba(100, 150, 200, 0.2);
+        --panel-shadow: rgba(0, 0, 0, 0.6);
+        --panel-text: #e0f0ff; 
+        --panel-hover: rgba(255, 255, 255, 0.08);
+        --card-bg: rgba(25, 45, 70, 0.8);
+        --card-border: rgba(100, 150, 200, 0.3);
+        --snow-color: #e0f0ff;
     }
+
     body.theme-standart { --logo-c1: #8a2be2; --logo-c2: #c71585; }
     body.theme-standart.dark-theme { --logo-c1: #a855f7; --logo-c2: #ec4899; }
     body.theme-gold { --logo-c1: #FFD700; --logo-c2: #FF8C00; }
@@ -41,9 +59,34 @@
     body.theme-blue { --logo-c1: #0000FF; --logo-c2: #00BFFF; }
     body.theme-blue.dark-theme { --logo-c1: #4169E1; --logo-c2: #00FFFF; }
 
+    /* ==== ФОН И СНЕГ ==== */
     body { min-height: 100vh; min-height: 100dvh;
         font-family: Arial, Helvetica, sans-serif;
-        background: var(--bg-color); color: var(--text-color); overflow-x: hidden; position: relative; }
+        color: var(--text-color); overflow-x: hidden; position: relative; }
+    
+    #bg-layer {
+        position: fixed; inset: 0; z-index: -2;
+        background-image: var(--bg-night);
+        background-size: cover; background-position: center; background-repeat: no-repeat;
+        transition: filter 1s ease;
+    }
+    body:not(.dark-theme) #bg-layer {
+        /* Делаем ночную картинку дневной */
+        filter: brightness(1.6) sepia(0.3) hue-rotate(180deg) contrast(0.9);
+    }
+
+    #snow-container {
+        position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    }
+    .snowflake {
+        position: absolute; top: -10px; background: var(--snow-color);
+        border-radius: 50%; opacity: 0.8; filter: blur(1px);
+        animation: fall linear forwards;
+    }
+    @keyframes fall {
+        to { transform: translateY(105vh) translateX(20px); }
+    }
+
     body.panel-open { overflow: hidden; }
 
     .logo-wrap { position: fixed; top: 20px; left: 20px; z-index: 220; cursor: pointer;
@@ -61,19 +104,21 @@
     @keyframes glowShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
     .top-right-controls { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 220; }
+    
     .global-coins { position: fixed; top: 20px; right: 95px; display: flex; align-items: center; gap: 8px;
         background: var(--card-bg); border: 1px solid var(--card-border); padding: 8px 16px; border-radius: 20px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         z-index: 220; font-weight: bold; font-size: 16px; color: var(--text-color); cursor: pointer; transition: transform 0.2s ease; }
     .global-coins:hover { transform: scale(1.05); }
     .global-coins .coin-icon { width: 20px; height: 20px; background: gold; border-radius: 50%; box-shadow: 0 0 10px gold; flex-shrink: 0; }
 
-    .control-btn { width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    /* Стилизация кнопок под лед */
+    .control-btn { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--card-border); cursor: pointer;
         display: flex; align-items: center; justify-content: center;
-        background: rgba(0, 0, 0, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.2s ease;
+        background: var(--card-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 2px 5px rgba(255,255,255,0.2); 
+        transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.2s ease;
         position: relative; overflow: hidden; }
-    body.dark-theme .control-btn { background: rgba(255, 255, 255, 0.08); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); }
     .control-btn:active { transform: scale(0.95); }
     .control-btn svg { width: 30px; height: 30px; display: block; }
     .control-btn svg .icon-fill { fill: var(--icon-fill); transition: fill 0.4s ease; }
@@ -89,9 +134,11 @@
     body.logged-in .account-toggle { border: 2px solid var(--logo-c1); }
 
     .hover-zone { position: fixed; top: 0; left: 0; width: 20px; height: 100vh; z-index: 200; }
+    
+    /* Стилизация панели под лед */
     .side-panel { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; height: 100dvh;
         background: var(--panel-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-        border-right: 1px solid var(--panel-border); box-shadow: 4px 0 24px var(--panel-shadow);
+        border-right: 2px solid var(--panel-border); box-shadow: 4px 0 24px var(--panel-shadow);
         z-index: 210; transform: translateX(-100%);
         transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s ease, border-color 0.4s ease;
         display: flex; flex-direction: column; padding: 80px 20px 20px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -106,8 +153,8 @@
     .panel-bottom-menu { margin-top: auto; display: flex; flex-direction: column; gap: 5px; border-top: 1px solid var(--panel-border); padding-top: 15px; }
 
     .mobile-menu-btn { display: none; position: fixed; top: 20px; left: 20px; width: 50px; height: 50px; border-radius: 50%;
-        background: var(--card-bg); border: 1px solid var(--card-border); z-index: 215; cursor: pointer;
-        align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        background: var(--card-bg); border: 2px solid var(--card-border); z-index: 215; cursor: pointer;
+        align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .mobile-menu-btn:active { transform: scale(0.95); }
     .mobile-menu-btn svg { width: 24px; height: 24px; stroke: var(--text-color); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -117,11 +164,32 @@
     .main-content { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
         min-height: 100vh; min-height: 100dvh; padding: 20px; position: relative; z-index: 10; }
 
-    /* ==== КАРТОЧКА ПОЛЬЗОВАТЕЛЯ НА ГЛАВНОЙ ==== */
+    /* ==== ОБЩИЙ СТИЛЬ ДЛЯ ВСЕХ ПАНЕЛЕЙ (ЛЕД + СНЕГ) ==== */
+    .ice-panel, .user-info-card, .shop-widget, .login-box, .switcher-box, .profile-box, .friends-box, .support-box, .theme-card, .gift-card, .confirm-container, .checkout-content, .reward-content {
+        background: var(--card-bg);
+        border: 2px solid var(--card-border);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 2px 10px rgba(255,255,255,0.1);
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        border-radius: 24px;
+        position: relative;
+    }
+
+    /* Имитация снежной шапки на панелях (как на 1-й картинке) */
+    .ice-panel::before, .user-info-card::before, .shop-widget::before, .login-box::before, .switcher-box::before, .profile-box::before, .friends-box::before, .support-box::before, .theme-card::before, .gift-card::before, .confirm-container::before {
+        content: "";
+        position: absolute;
+        top: -8px; left: -2px; right: -2px;
+        height: 16px;
+        background: radial-gradient(ellipse at top, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 60%, transparent 100%);
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        filter: blur(1px);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* ==== КАРТОЧКА ПОЛЬЗОВАТЕЛЯ ==== */
     .user-info-card { display: flex; align-items: center; gap: 15px;
-        padding: 14px 22px; background: var(--card-bg); border: 1px solid var(--card-border);
-        border-radius: 20px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        padding: 14px 22px; }
     .user-info-robux { font-size: 15px; font-weight: 600; white-space: nowrap;
         padding-right: 12px; border-right: 1px solid var(--card-border); }
     .user-info-robux span { color: #00b06f; font-weight: bold; }
@@ -131,23 +199,23 @@
     .user-info-text { text-align: left; min-width: 0; }
     .user-info-nick { font-size: 18px; font-weight: bold; color: var(--text-color);
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
-    .user-info-id { font-size: 12px; opacity: 0.5; color: var(--text-color);
+    .user-info-id { font-size: 12px; opacity: 0.7; color: var(--text-color);
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
 
-    .shop-widget { width: 100%; max-width: 800px; padding: 40px; border-radius: 24px;
-        background: var(--card-bg); border: 1px solid var(--card-border);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); text-align: center; }
+    /* ==== МАГАЗИН ==== */
+    .shop-widget { width: 100%; max-width: 800px; padding: 40px; text-align: center; }
     .shop-title { font-size: 32px; font-weight: bold; margin-bottom: 5px;
         background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2));
         -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-    .shop-subtitle { font-size: 14px; opacity: 0.6; margin-bottom: 30px; }
+    .shop-subtitle { font-size: 14px; opacity: 0.7; margin-bottom: 30px; }
     .inputs-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 25px; }
     .input-container { flex: 1; text-align: left; }
-    .input-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; margin-bottom: 8px; padding-left: 5px; display: flex; align-items: center; gap: 8px; }
+    .input-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; margin-bottom: 8px; padding-left: 5px; display: flex; align-items: center; gap: 8px; }
     .discount-badge { background: #ff4d4d; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; text-transform: none; }
-    .input-box { display: flex; align-items: center; background: var(--bg-color); border: 1px solid var(--card-border);
+    
+    .input-box { display: flex; align-items: center; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border);
         border-radius: 16px; padding: 12px 15px; transition: border-color 0.3s ease; }
+    body:not(.dark-theme) .input-box { background: rgba(255,255,255,0.5); }
     .input-box:focus-within { border-color: var(--logo-c1); }
     .input-box input { background: transparent; border: none; outline: none; font-size: 20px; font-weight: bold; color: var(--text-color); width: 100%; font-family: inherit; }
     .input-box input::-webkit-inner-spin-button, .input-box input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -165,52 +233,43 @@
 
     input[type="range"] { -webkit-appearance: none; width: 100%; background: transparent; margin-bottom: 30px; }
     input[type="range"]:focus { outline: none; }
-    input[type="range"]::-webkit-slider-runnable-track { width: 100%; height: 8px; cursor: pointer; background: var(--card-border); border-radius: 4px; }
+    input[type="range"]::-webkit-slider-runnable-track { width: 100%; height: 8px; cursor: pointer; background: rgba(0,0,0,0.3); border-radius: 4px; }
+    body:not(.dark-theme) input[type="range"]::-webkit-slider-runnable-track { background: rgba(0,0,0,0.1); }
     input[type="range"]::-webkit-slider-thumb { height: 28px; width: 28px; border-radius: 50%; background: var(--logo-c1); cursor: pointer; -webkit-appearance: none; margin-top: -10px; box-shadow: 0 0 10px var(--logo-c1); }
-    input[type="range"]::-moz-range-track { width: 100%; height: 8px; cursor: pointer; background: var(--card-border); border-radius: 4px; }
-    input[type="range"]::-moz-range-thumb { height: 28px; width: 28px; border-radius: 50%; background: var(--logo-c1); cursor: pointer; border: none; box-shadow: 0 0 10px var(--logo-c1); }
-
+    
     .primary-btn { width: 100%; padding: 18px; border-radius: 16px; border: none;
         background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2));
         color: white; font-size: 18px; font-weight: bold; cursor: pointer;
-        transition: opacity 0.3s ease, transform 0.2s ease, --logo-c1 0.6s ease, --logo-c2 0.6s ease; }
-    .primary-btn:hover { opacity: 0.92; }
+        transition: opacity 0.3s ease, transform 0.2s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+    .primary-btn:hover { opacity: 0.9; }
     .primary-btn:active { transform: scale(0.98); }
 
-    .text-link-btn { background: transparent; border: none; color: var(--text-color); opacity: 0.6; font-size: 14px; font-family: inherit; cursor: pointer; padding: 6px; transition: opacity 0.2s ease, color 0.2s ease; text-decoration: none; display: inline-block; }
+    .text-link-btn { background: transparent; border: none; color: var(--text-color); opacity: 0.7; font-size: 14px; font-family: inherit; cursor: pointer; padding: 6px; transition: opacity 0.2s ease, color 0.2s ease; text-decoration: none; display: inline-block; }
     .text-link-btn:hover { opacity: 1; text-decoration: underline; }
     .text-link-btn.danger:hover { color: #ff4d4d; }
 
+    /* ==== ОВЕРЛЕИ ==== */
     .page-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
-        background: var(--bg-color); z-index: 100; opacity: 0; pointer-events: none;
-        transition: opacity 0.4s ease, transform 0.4s ease, background-color 0.4s ease; transform: translateY(20px);
+        background: transparent; z-index: 100; opacity: 0; pointer-events: none;
+        transition: opacity 0.4s ease, transform 0.4s ease; transform: translateY(20px);
         display: flex; align-items: center; justify-content: center; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-    .page-overlay.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .page-overlay.open { opacity: 1; pointer-events: auto; transform: translateY(0); background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); }
 
-    .settings-page { display: block; padding: 120px 40px 40px 340px; }
+    .settings-page { display: block; padding: 120px 40px 40px 340px; background: rgba(0,0,0,0.6) !important; }
     .settings-title { font-size: 32px; font-weight: bold; margin-bottom: 30px;
         background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2));
         -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
     .sub-header { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-color); opacity: 0.5; margin-bottom: 15px; }
     .themes-grid { display: flex; gap: 20px; flex-wrap: wrap; }
-    .theme-card { position: relative; display: flex; align-items: center; gap: 18px; padding: 20px 28px; border-radius: 18px;
-        background: var(--card-bg); border: 1px solid var(--card-border); cursor: pointer; min-width: 200px; z-index: 107; }
+    
+    .theme-card { position: relative; display: flex; align-items: center; gap: 18px; padding: 20px 28px; 
+        cursor: pointer; min-width: 200px; z-index: 107; transition: transform 0.2s; }
     .theme-card:active { transform: scale(0.98); }
-    .theme-card::before { content: ""; position: absolute; inset: -2px; border-radius: 20px; padding: 2px;
-        background: linear-gradient(90deg, var(--card-color-1), var(--card-color-2), var(--card-color-1), var(--card-color-2));
-        background-size: 300% 300%; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
-        opacity: 0; transition: opacity 0.3s ease; animation: borderShift 3s linear infinite; pointer-events: none; }
-    .theme-card:hover::before { opacity: 1; }
-    @keyframes borderShift { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
     .theme-circles { position: relative; width: 52px; height: 52px; flex-shrink: 0; }
     .circle-1, .circle-2 { position: absolute; border-radius: 50%; width: 36px; height: 36px; transition: transform 0.3s ease; }
     .circle-1 { top: 2px; left: 2px; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     .circle-2 { bottom: 2px; right: 2px; z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     .theme-name { font-size: 18px; font-weight: 600; color: var(--text-color); }
-    #card-standart { --card-color-1: #8a2be2; --card-color-2: #c71585; }
-    #card-gold { --card-color-1: #FFD700; --card-color-2: #FF8C00; }
-    #card-blue { --card-color-1: #0000FF; --card-color-2: #00BFFF; }
     #card-standart .circle-1 { background: linear-gradient(135deg, #8a2be2, #6a1bb8); }
     #card-standart .circle-2 { background: linear-gradient(135deg, #c71585, #a00d6b); }
     #card-gold .circle-1 { background: linear-gradient(135deg, #FFD700, #FFA500); }
@@ -218,12 +277,8 @@
     #card-blue .circle-1 { background: linear-gradient(135deg, #0000FF, #0000AA); }
     #card-blue .circle-2 { background: linear-gradient(135deg, #00BFFF, #0080FF); }
 
-    .screen-dimmer { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 106; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-    .screen-dimmer.active { opacity: 1; }
-
-    .login-box, .switcher-box { width: 100%; max-width: 440px; padding: 40px; border-radius: 24px;
-        background: var(--card-bg); border: 1px solid var(--card-border);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    /* ==== ЛОГИН/РЕГИСТРАЦИЯ ==== */
+    .login-box, .switcher-box { width: 100%; max-width: 440px; padding: 40px;
         transform: translateY(20px); transition: transform 0.4s ease; }
     .login-page.open .login-box, .signup-page.open .login-box, .switcher-page.open .switcher-box { transform: translateY(0); }
     .login-title { font-size: 28px; font-weight: bold; text-align: center; margin-bottom: 25px;
@@ -231,14 +286,16 @@
         -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
     .input-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
     .input-group input { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--card-border);
-        background: var(--bg-color); color: var(--text-color); font-size: 16px; outline: none; font-family: inherit; }
+        background: rgba(0,0,0,0.2); color: var(--text-color); font-size: 16px; outline: none; font-family: inherit; }
+    body:not(.dark-theme) .input-group input { background: rgba(255,255,255,0.5); }
     .input-group input:focus { border-color: var(--logo-c1); }
     .error-msg { color: #ff4d4d; font-size: 13px; text-align: center; margin-top: 15px; display: none; font-weight: 500; }
     .error-msg.show { display: block; }
 
     .accounts-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; max-height: 240px; overflow-y: auto; }
     .account-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 12px;
-        background: var(--bg-color); border: 1px solid var(--card-border); cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
+        background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
+    body:not(.dark-theme) .account-item { background: rgba(255,255,255,0.5); }
     .account-item:hover { border-color: var(--logo-c1); background: var(--panel-hover); }
     .account-item.active { border-color: var(--logo-c1); box-shadow: 0 2px 10px rgba(138, 43, 226, 0.15); }
     .account-avatar-small { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--card-bg); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
@@ -252,9 +309,10 @@
     .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--logo-c1); }
     .checkbox-group label { font-size: 13px; opacity: 0.8; cursor: pointer; }
 
+    /* ==== ПРОФИЛЬ ==== */
     .profile-page { flex-direction: column; padding: 100px 20px 40px 20px; display: block; overflow-y: auto; }
-    .profile-box { width: 100%; max-width: 800px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 45px 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(20px); }
-    .profile-header { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; }
+    .profile-box { width: 100%; max-width: 800px; margin: 0 auto; padding: 45px 50px; }
+    .profile-header { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; position: relative; z-index: 2; }
     .profile-avatar-wrap { position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 3px solid var(--logo-c1); flex-shrink: 0; }
     .profile-avatar-wrap:hover .avatar-overlay { opacity: 1; }
     .profile-avatar { width: 100%; height: 100%; background: var(--bg-color); display: flex; align-items: center; justify-content: center; }
@@ -264,43 +322,41 @@
     .profile-info { flex-grow: 1; }
     .profile-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
     .profile-nick { font-size: 30px; font-weight: bold; color: var(--text-color); }
-    .profile-id { font-size: 16px; opacity: 0.5; margin-top: 5px; }
-    .edit-nick-btn { background: var(--bg-color); border: 1px solid var(--card-border); border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 5px; color: var(--text-color); }
+    .profile-id { font-size: 16px; opacity: 0.7; margin-top: 5px; }
+    .edit-nick-btn { background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 5px; color: var(--text-color); }
+    body:not(.dark-theme) .edit-nick-btn { background: rgba(255,255,255,0.5); }
     .edit-nick-btn:hover { border-color: var(--logo-c1); }
     .edit-nick-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
-    .profile-divider { width: 100%; height: 1px; background: var(--card-border); margin-bottom: 25px; }
-    .profile-stats { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+    .profile-divider { width: 100%; height: 1px; background: var(--card-border); margin-bottom: 25px; position: relative; z-index: 2; }
+    .profile-stats { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; position: relative; z-index: 2; }
     .stat-row { display: flex; justify-content: space-between; font-size: 16px; padding: 12px 0; border-bottom: 1px dashed var(--card-border); }
     .stat-row span:first-child { opacity: 0.7; }
     .stat-row span:last-child { font-weight: bold; color: var(--logo-c1); }
-    .logout-profile-btn { background: #ff4d4d; margin-top: 10px; }
+    .logout-profile-btn { background: #ff4d4d; margin-top: 10px; position: relative; z-index: 2; }
 
-    .confirm-container { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 360px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); backdrop-filter: blur(20px); }
-    .avatar-circle { width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 3px solid var(--logo-c1); background: var(--bg-color); }
-    .avatar-circle svg, .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .confirm-login-btn { width: 100%; padding: 16px; border-radius: 16px; border: none; background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); color: white; font-size: 18px; font-weight: bold; cursor: pointer; }
-    .switch-account-btn { background: transparent; border: none; color: var(--text-color); opacity: 0.6; font-size: 13px; cursor: pointer; text-decoration: underline; }
-    .switch-account-btn:hover { opacity: 1; }
-
+    /* ==== ДРУЗЬЯ ==== */
     .friends-page { flex-direction: column; display: block; padding: 100px 20px 40px 20px; overflow-y: auto; }
-    .friends-box { width: 100%; max-width: 600px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); backdrop-filter: blur(20px); }
-    .search-bar { margin-bottom: 20px; }
-    .search-bar input { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-color); font-size: 16px; outline: none; }
+    .friends-box { width: 100%; max-width: 600px; margin: 0 auto; padding: 40px; }
+    .search-bar { margin-bottom: 20px; position: relative; z-index: 2; }
+    .search-bar input { width: 100%; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.2); color: var(--text-color); font-size: 16px; outline: none; }
+    body:not(.dark-theme) .search-bar input { background: rgba(255,255,255,0.5); }
     .search-bar input:focus { border-color: var(--logo-c1); }
-    .friends-list-container { display: flex; flex-direction: column; gap: 10px; min-height: 140px; margin-bottom: 20px; }
-    .friend-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 14px; background: var(--bg-color); border: 1px solid var(--card-border); }
+    .friends-list-container { display: flex; flex-direction: column; gap: 10px; min-height: 140px; margin-bottom: 20px; position: relative; z-index: 2; }
+    .friend-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 14px; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); }
+    body:not(.dark-theme) .friend-item { background: rgba(255,255,255,0.5); }
     .friend-avatar { width: 40px; height: 40px; border-radius: 50%; background: #2c2f33; overflow: hidden; flex-shrink: 0; }
     .friend-avatar svg, .friend-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .friend-name { font-size: 16px; font-weight: 600; }
     .friend-id { font-size: 12px; opacity: 0.5; }
     .empty-msg { text-align: center; opacity: 0.5; padding: 40px 0; font-size: 15px; }
 
-    .friends-tabs { display: flex; gap: 8px; border-top: 1px solid var(--card-border); padding-top: 15px; }
-    .friend-tab { flex: 1; padding: 12px 6px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-color); cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+    .friends-tabs { display: flex; gap: 8px; border-top: 1px solid var(--card-border); padding-top: 15px; position: relative; z-index: 2; }
+    .friend-tab { flex: 1; padding: 12px 6px; border-radius: 10px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.2); color: var(--text-color); cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+    body:not(.dark-theme) .friend-tab { background: rgba(255,255,255,0.5); }
     .friend-tab.active { background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); color: white; border-color: transparent; }
     .friend-tab:hover:not(.active) { background: var(--panel-hover); }
 
-    .add-friend-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--logo-c1); color: var(--logo-c1); cursor: pointer; font-size: 22px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; line-height: 1; }
+    .add-friend-btn { width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,0.2); border: 2px solid var(--logo-c1); color: var(--logo-c1); cursor: pointer; font-size: 22px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; line-height: 1; }
     .add-friend-btn:hover { background: var(--logo-c1); color: white; }
 
     .req-loader { width: 34px; height: 34px; position: relative; cursor: pointer; flex-shrink: 0; }
@@ -316,8 +372,9 @@
     .reject-btn { width: 34px; height: 34px; border-radius: 50%; background: transparent; border: 2px solid #ff4d4d; color: #ff4d4d; cursor: pointer; font-size: 16px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
     .reject-btn:hover { background: #ff4d4d; color: white; }
 
-    .success-page { z-index: 115; flex-direction: column; background: var(--bg-color); }
-    .success-container { display: flex; flex-direction: column; align-items: center; text-align: center; transform: scale(0.9); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); padding: 0 20px; }
+    /* ==== SUCCESS / SUPPORT / GIFTS / MODALS ==== */
+    .success-page { z-index: 115; flex-direction: column; background: transparent !important; }
+    .success-container { display: flex; flex-direction: column; align-items: center; text-align: center; transform: scale(0.9); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); padding: 40px; background: var(--card-bg); border-radius: 24px; border: 2px solid var(--card-border); backdrop-filter: blur(20px); }
     .success-page.open .success-container { transform: scale(1); }
     .checkmark-svg { width: 120px; height: 120px; margin-bottom: 25px; }
     .checkmark-circle { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 4; stroke-miterlimit: 10; stroke: var(--logo-c1); fill: none; }
@@ -330,46 +387,56 @@
     .success-subtitle { font-size: 16px; color: var(--text-color); opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease 1.1s, transform 0.5s ease 1.1s; }
     .success-page.open .success-title, .success-page.open .success-subtitle { opacity: 1; transform: translateY(0); }
 
-    .checkout-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-    .checkout-modal.open { opacity: 1; pointer-events: auto; }
-    .checkout-content { background: var(--bg-color); padding: 40px; border-radius: 24px; text-align: center; width: 100%; max-width: 400px; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-    .checkout-modal.open .checkout-content { transform: scale(1); }
+    .support-box { width: 100%; max-width: 600px; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+    .support-header { display: flex; align-items: center; gap: 15px; position: relative; z-index: 2; }
+    .support-avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--logo-c1); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .support-avatar svg, .support-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .support-username { font-size: 24px; font-weight: bold; color: var(--text-color); }
+    .support-question { font-size: 20px; font-weight: bold; margin-top: 10px; position: relative; z-index: 2; }
+    .support-textarea { width: 100%; min-height: 150px; padding: 16px; border-radius: 16px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.2); color: var(--text-color); font-size: 16px; font-family: inherit; outline: none; resize: vertical; position: relative; z-index: 2; }
+    body:not(.dark-theme) .support-textarea { background: rgba(255,255,255,0.5); }
+    .support-textarea:focus { border-color: var(--logo-c1); }
+    .support-textarea::placeholder { color: var(--text-color); opacity: 0.3; }
+
+    .gifts-container { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; max-width: 900px; padding: 0 15px; position: relative; z-index: 2; }
+    .gifts-header { text-align: center; position: relative; width: 100%; }
+    .gifts-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .gift-card { width: 220px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; cursor: pointer; overflow: hidden; }
+    .gift-card:active:not(.disabled) { transform: scale(0.97); }
+    .gift-card.disabled { cursor: not-allowed; opacity: 0.6; filter: grayscale(0.8); }
+    .gift-icon { font-size: 80px; text-shadow: 0 10px 20px rgba(0,0,0,0.3); position: relative; z-index: 2; }
+    .gift-title { font-size: 18px; font-weight: bold; color: var(--text-color); position: relative; z-index: 2; }
+    .gift-reward-text { font-size: 14px; opacity: 0.7; position: relative; z-index: 2; }
+    .gift-timer { font-size: 16px; font-weight: bold; color: #ff4d4d; display: none; position: relative; z-index: 2; }
+    .gift-card.opening .gift-icon { animation: shakeGift 0.5s ease infinite; }
+    @keyframes shakeGift { 0% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-10deg) scale(1.1); } 50% { transform: rotate(10deg) scale(1.1); } 75% { transform: rotate(-10deg) scale(1.1); } 100% { transform: rotate(0deg) scale(1); } }
+
+    .checkout-modal, .reward-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    .reward-modal { z-index: 310; background: rgba(0, 0, 0, 0.7); }
+    .checkout-modal.open, .reward-modal.open { opacity: 1; pointer-events: auto; }
+    .checkout-content, .reward-content { padding: 40px; text-align: center; width: 100%; max-width: 400px; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .reward-content { max-width: 350px; transform: scale(0.8); border: 2px solid var(--logo-c1); box-shadow: 0 0 40px var(--logo-c1); }
+    .checkout-modal.open .checkout-content, .reward-modal.open .reward-content { transform: scale(1); }
     .spinner { width: 50px; height: 50px; border: 5px solid var(--card-border); border-top-color: var(--logo-c1); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .checkout-success-icon { width: 60px; height: 60px; margin: 0 auto 20px auto; display: none; }
     .checkout-success-icon svg { width: 100%; height: 100%; stroke: #00b06f; stroke-width: 4; fill: none; }
     .checkout-title { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
     .checkout-desc { font-size: 14px; opacity: 0.7; }
-
-    .support-box { width: 100%; max-width: 600px; padding: 40px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(20px); display: flex; flex-direction: column; gap: 20px; }
-    .support-header { display: flex; align-items: center; gap: 15px; }
-    .support-avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--logo-c1); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .support-avatar svg, .support-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .support-username { font-size: 24px; font-weight: bold; color: var(--text-color); }
-    .support-question { font-size: 20px; font-weight: bold; margin-top: 10px; }
-    .support-textarea { width: 100%; min-height: 150px; padding: 16px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-color); font-size: 16px; font-family: inherit; outline: none; resize: vertical; }
-    .support-textarea:focus { border-color: var(--logo-c1); }
-    .support-textarea::placeholder { color: var(--text-color); opacity: 0.3; }
-
-    .gifts-container { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; max-width: 900px; padding: 0 15px; }
-    .gifts-header { text-align: center; position: relative; width: 100%; }
-    .gifts-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 100%; }
-    .gift-card { width: 220px; height: 260px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; cursor: pointer; position: relative; overflow: hidden; }
-    .gift-card:active:not(.disabled) { transform: scale(0.97); }
-    .gift-card.disabled { cursor: not-allowed; opacity: 0.6; filter: grayscale(0.8); }
-    .gift-icon { font-size: 80px; text-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-    .gift-title { font-size: 18px; font-weight: bold; color: var(--text-color); }
-    .gift-reward-text { font-size: 14px; opacity: 0.7; }
-    .gift-timer { font-size: 16px; font-weight: bold; color: #ff4d4d; display: none; }
-    .gift-card.opening .gift-icon { animation: shakeGift 0.5s ease infinite; }
-    @keyframes shakeGift { 0% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-10deg) scale(1.1); } 50% { transform: rotate(10deg) scale(1.1); } 75% { transform: rotate(-10deg) scale(1.1); } 100% { transform: rotate(0deg) scale(1); } }
-    .reward-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 310; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-    .reward-modal.open { opacity: 1; pointer-events: auto; }
-    .reward-content { background: var(--card-bg); padding: 40px; border-radius: 24px; text-align: center; width: 100%; max-width: 350px; transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid var(--logo-c1); box-shadow: 0 0 40px var(--logo-c1); }
-    .reward-modal.open .reward-content { transform: scale(1); }
     .reward-title { font-size: 24px; font-weight: bold; margin-bottom: 20px; color: var(--text-color); }
     .reward-coins { font-size: 48px; font-weight: bold; color: gold; text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 
+    .screen-dimmer { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 106; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    .screen-dimmer.active { opacity: 1; }
+
+    .confirm-container { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 360px; padding: 40px; }
+    .avatar-circle { width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 3px solid var(--logo-c1); background: var(--bg-color); position: relative; z-index: 2; }
+    .avatar-circle svg, .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .confirm-login-btn { width: 100%; padding: 16px; border-radius: 16px; border: none; background: linear-gradient(90deg, var(--logo-c1), var(--logo-c2)); color: white; font-size: 18px; font-weight: bold; cursor: pointer; position: relative; z-index: 2; }
+    .switch-account-btn { background: transparent; border: none; color: var(--text-color); opacity: 0.6; font-size: 13px; cursor: pointer; text-decoration: underline; position: relative; z-index: 2; }
+    .switch-account-btn:hover { opacity: 1; }
+
+    /* ==== АДАПТИВ ==== */
     @media (max-width: 1024px) {
         .settings-page { padding: 100px 20px 40px 20px; }
         .shop-widget { max-width: 90%; }
@@ -395,7 +462,7 @@
         .user-info-nick { font-size: 16px; max-width: 140px; }
         .user-info-id { font-size: 11px; max-width: 140px; }
         .user-info-robux { font-size: 13px; padding-right: 10px; }
-        .shop-widget { padding: 25px 20px; border-radius: 20px; margin-top: 0; }
+        .shop-widget { padding: 25px 20px; margin-top: 0; }
         .shop-title { font-size: 24px; }
         .shop-subtitle { font-size: 12px; margin-bottom: 20px; }
         .inputs-row { flex-direction: column; gap: 8px; }
@@ -425,7 +492,6 @@
         .checkout-content, .reward-content { padding: 30px 20px; margin: 0 15px; border-radius: 20px; }
         .success-title { font-size: 20px; }
         .success-subtitle { font-size: 14px; }
-        .theme-card:hover::before { opacity: 0; }
         .control-btn:hover { transform: none; }
         .global-coins:hover { transform: none; }
     }
@@ -445,63 +511,13 @@
         .user-info-robux { font-size: 12px; }
         .user-info-avatar { width: 36px; height: 36px; }
     }
-
-    /* =========================================
-       СНЕЖНЫЕ ЭФФЕКТЫ (ИЗ ВАШЕЙ КАРТИНКИ)
-       ========================================= */
-    /* ВАЖНО: Сохраните картинку как snow.png в папку с index.html */
-    
-    .snow-decor {
-        position: relative !important;
-        overflow: visible !important;
-    }
-    .snow-decor::before {
-        content: "";
-        position: absolute;
-        pointer-events: none;
-        background-image: url('snow.png');
-        background-repeat: no-repeat;
-        z-index: 10; /* Поставил 10, чтобы не перекрывать кнопки и текст */
-        filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.15));
-    }
-
-    /* 1. Длинные сосульки с каплями (Центральная часть картинки) — для боковой панели */
-    .snow-icicles::before {
-        top: 0; left: 0; width: 100%; height: 40px;
-        background-position: 0% 33.3%;
-        background-size: 100% 300%;
-    }
-
-    /* 2. Маленький сугроб (Верхний правый) — для кнопок */
-    .snow-btn::before {
-        top: -12px; left: 10%; width: 80%; height: 25px;
-        background-position: 100% 0%;
-        background-size: 300% 300%;
-    }
-
-    /* 3. Волнистый сугроб (Средний правый) — для карточек */
-    .snow-card::before {
-        top: -15px; left: -2%; width: 104%; height: 35px;
-        background-position: 100% 66.6%;
-        background-size: 200% 300%;
-    }
-
-    /* 4. Толстый сугроб (Нижний) — для модальных окон */
-    .snow-modal::before {
-        top: -15px; left: 0%; width: 100%; height: 35px;
-        background-position: 0% 100%;
-        background-size: 100% 400%;
-    }
-
-    /* 5. Очень толстый сугроб (Нижний) — для главного виджета */
-    .snow-frame::before {
-        top: -15px; left: 0%; width: 100%; height: 35px;
-        background-position: 0% 100%;
-        background-size: 100% 400%;
-    }
 </style>
 </head>
-<body class="theme-standart">
+<body class="theme-standart dark-theme">
+
+    <!-- Слой фона и снега -->
+    <div id="bg-layer"></div>
+    <div id="snow-container"></div>
 
     <button class="mobile-menu-btn" id="mobileMenuBtn">
         <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -534,7 +550,7 @@
     <div class="hover-zone" id="hoverZone"></div>
     <div class="screen-dimmer" id="screenDimmer"></div>
 
-    <aside class="side-panel snow-decor snow-icicles" id="sidePanel">
+    <aside class="side-panel" id="sidePanel">
         <div class="panel-header">Menu</div>
         <ul class="panel-menu">
             <li><button class="settings-toggle" id="navHome"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</button></li>
@@ -550,7 +566,7 @@
 
     <!-- ГЛАВНАЯ -->
     <div class="main-content">
-        <div class="user-info-card snow-decor snow-frame" id="userInfoCard" style="display:none;">
+        <div class="user-info-card" id="userInfoCard" style="display:none;">
             <div class="user-info-robux">Robux: <span id="userInfoRobux">0</span></div>
             <div class="user-info-avatar" id="userInfoAvatar"></div>
             <div class="user-info-text">
@@ -559,7 +575,7 @@
             </div>
         </div>
 
-        <div class="shop-widget snow-decor snow-frame">
+        <div class="shop-widget">
             <h1 class="shop-title">Buy Robux</h1>
             <div class="shop-subtitle">Set the amount or price to see the calculation</div>
             <div class="inputs-row">
@@ -590,13 +606,13 @@
                 </div>
             </div>
             <input type="range" id="robuxSlider" min="100" max="20000" step="1" value="1000">
-            <button class="primary-btn snow-decor snow-btn" id="buyBtn">Buy Now</button>
+            <button class="primary-btn" id="buyBtn">Buy Now</button>
         </div>
     </div>
 
     <!-- ПРОФИЛЬ -->
     <div class="page-overlay profile-page" id="profilePage">
-        <div class="profile-box snow-decor snow-card">
+        <div class="profile-box">
             <div class="profile-header">
                 <div class="profile-avatar-wrap" id="profileAvatarWrap">
                     <div class="profile-avatar" id="profileAvatar"></div>
@@ -620,15 +636,15 @@
                 <div class="stat-row"><span>Current theme:</span> <span id="statTheme">Standart</span></div>
                 <div class="stat-row"><span>Friends:</span> <span id="statFriends">0</span></div>
             </div>
-            <button class="primary-btn logout-profile-btn snow-decor snow-btn" id="deleteAccountBtn">Delete Account</button>
+            <button class="primary-btn logout-profile-btn" id="deleteAccountBtn">Delete Account</button>
         </div>
     </div>
     <input type="file" id="avatarUpload" accept="image/*" style="display:none;">
 
     <!-- ДРУЗЬЯ -->
     <div class="page-overlay friends-page" id="friendsPage">
-        <div class="friends-box snow-decor snow-card">
-            <h1 class="settings-title">Friends</h1>
+        <div class="friends-box">
+            <h1 class="settings-title" style="position:relative; z-index:2;">Friends</h1>
             <div class="search-bar" id="searchBar">
                 <input type="text" id="friendSearch" placeholder="Find by ID or name">
             </div>
@@ -643,9 +659,9 @@
 
     <!-- РЕГИСТРАЦИЯ -->
     <div class="page-overlay signup-page" id="signupPage">
-        <div class="login-box snow-decor snow-card">
-            <div class="login-title">Sign Up</div>
-            <form id="signupForm">
+        <div class="login-box">
+            <div class="login-title" style="position:relative; z-index:2;">Sign Up</div>
+            <form id="signupForm" style="position:relative; z-index:2;">
                 <div class="input-group">
                     <input type="text" id="signupNick" placeholder="Nickname" required>
                     <input type="password" id="signupPass" placeholder="Password" required>
@@ -653,23 +669,23 @@
                 </div>
                 <div class="checkbox-group"><input type="checkbox" id="agreeTerms" required><label for="agreeTerms">Check to agree to account creation</label></div>
                 <div class="checkbox-group"><input type="checkbox" id="notRobot" required><label for="notRobot">Confirm you are not a robot</label></div>
-                <button type="submit" class="primary-btn snow-decor snow-btn">Create</button>
+                <button type="submit" class="primary-btn">Create</button>
                 <div class="error-msg" id="signupError"></div>
             </form>
-            <div style="text-align: center; margin-top: 15px;"><button class="text-link-btn" id="goToLoginBtn">Already have an account? Log In</button></div>
+            <div style="text-align: center; margin-top: 15px; position:relative; z-index:2;"><button class="text-link-btn" id="goToLoginBtn">Already have an account? Log In</button></div>
         </div>
     </div>
 
     <!-- SUPPORT -->
     <div class="page-overlay" id="supportPage">
-        <div class="support-box snow-decor snow-card">
+        <div class="support-box">
             <div class="support-header">
                 <div class="support-avatar" id="supportAvatar"></div>
                 <div class="support-username" id="supportUsername">Guest</div>
             </div>
             <h2 class="support-question">What are you complaining about?</h2>
             <textarea class="support-textarea" id="supportText" placeholder="complaint about NOBELA site"></textarea>
-            <button class="primary-btn snow-decor snow-btn" id="submitSupportBtn">Submit Complaint</button>
+            <button class="primary-btn" id="submitSupportBtn" style="position:relative; z-index:2;">Submit Complaint</button>
         </div>
     </div>
 
@@ -678,23 +694,23 @@
         <div class="gifts-container">
             <div class="gifts-header"><h1 class="settings-title" style="margin-bottom: 10px;">Gifts</h1></div>
             <div class="gifts-grid">
-                <div class="gift-card snow-decor snow-card" id="gift1"><div class="gift-icon">🎁</div><div class="gift-title">Small Gift</div><div class="gift-reward-text">1 - 4 Coins</div><div class="gift-timer" id="timer1"></div></div>
-                <div class="gift-card snow-decor snow-card" id="gift2"><div class="gift-icon">🎁</div><div class="gift-title">Medium Gift</div><div class="gift-reward-text">3 - 16 Coins</div><div class="gift-timer" id="timer2"></div></div>
-                <div class="gift-card snow-decor snow-card" id="gift3"><div class="gift-icon">🎁</div><div class="gift-title">Big Gift</div><div class="gift-reward-text">10 - 100 Coins</div><div class="gift-timer" id="timer3"></div></div>
+                <div class="gift-card" id="gift1"><div class="gift-icon">🎁</div><div class="gift-title">Small Gift</div><div class="gift-reward-text">1 - 4 Coins</div><div class="gift-timer" id="timer1"></div></div>
+                <div class="gift-card" id="gift2"><div class="gift-icon">🎁</div><div class="gift-title">Medium Gift</div><div class="gift-reward-text">3 - 16 Coins</div><div class="gift-timer" id="timer2"></div></div>
+                <div class="gift-card" id="gift3"><div class="gift-icon">🎁</div><div class="gift-title">Big Gift</div><div class="gift-reward-text">10 - 100 Coins</div><div class="gift-timer" id="timer3"></div></div>
             </div>
         </div>
     </div>
 
     <div class="reward-modal" id="rewardModal">
-        <div class="reward-content snow-decor snow-modal">
+        <div class="reward-content">
             <h2 class="reward-title">Congratulations!</h2>
             <div class="reward-coins"><div class="coin-icon" style="width: 40px; height: 40px;"></div>+ <span id="rewardAmount">0</span></div>
-            <button class="primary-btn snow-decor snow-btn" id="closeRewardBtn">Collect</button>
+            <button class="primary-btn" id="closeRewardBtn">Collect</button>
         </div>
     </div>
 
     <div class="checkout-modal" id="checkoutModal">
-        <div class="checkout-content snow-decor snow-modal">
+        <div class="checkout-content">
             <div class="spinner" id="checkoutSpinner"></div>
             <div class="checkout-success-icon" id="checkoutSuccessIcon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="checkout-title" id="checkoutTitle">Processing Payment...</div>
@@ -713,35 +729,35 @@
     </div>
 
     <div class="page-overlay login-page" id="loginPage">
-        <div class="login-box snow-decor snow-card">
-            <div class="login-title">Log In to Roblox</div>
-            <form id="loginForm">
+        <div class="login-box">
+            <div class="login-title" style="position:relative; z-index:2;">Log In to Roblox</div>
+            <form id="loginForm" style="position:relative; z-index:2;">
                 <div class="input-group">
                     <input type="text" id="usernameInput" placeholder="Login" autocomplete="off" required>
                     <input type="password" id="passwordInput" placeholder="Password" required>
                 </div>
-                <button type="submit" class="primary-btn snow-decor snow-btn">Log-In</button>
+                <button type="submit" class="primary-btn">Log-In</button>
                 <div class="error-msg" id="loginError">Incorrect login or password</div>
             </form>
-            <div style="text-align: center; margin-top: 15px;"><button class="text-link-btn" id="goToSignupBtn">Don't have an account? Sign Up</button></div>
+            <div style="text-align: center; margin-top: 15px; position:relative; z-index:2;"><button class="text-link-btn" id="goToSignupBtn">Don't have an account? Sign Up</button></div>
         </div>
     </div>
 
     <div class="page-overlay confirm-page" id="confirmPage">
-        <div class="confirm-container snow-decor snow-card">
+        <div class="confirm-container">
             <div class="avatar-circle" id="confirmAvatar"></div>
-            <button class="confirm-login-btn snow-decor snow-btn" id="confirmLoginBtn">Log-In</button>
+            <button class="confirm-login-btn" id="confirmLoginBtn">Log-In</button>
             <button class="switch-account-btn" id="switchAccountBtn">If this is not your account, log in again</button>
         </div>
     </div>
 
     <div class="page-overlay switcher-page" id="switcherPage">
-        <div class="switcher-box snow-decor snow-card">
-            <div class="login-title">Accounts</div>
-            <div class="accounts-list" id="accountsList"></div>
-            <div class="account-actions">
-                <button class="primary-btn snow-decor snow-btn" id="switcherLoginBtn">Log-In</button>
-                <button class="primary-btn snow-decor snow-btn" id="addAccountBtn">Sign-Up</button>
+        <div class="switcher-box">
+            <div class="login-title" style="position:relative; z-index:2;">Accounts</div>
+            <div class="accounts-list" id="accountsList" style="position:relative; z-index:2;"></div>
+            <div class="account-actions" style="position:relative; z-index:2;">
+                <button class="primary-btn" id="switcherLoginBtn">Log-In</button>
+                <button class="primary-btn" id="addAccountBtn">Sign-Up</button>
                 <button class="text-link-btn danger" id="logoutBtn" style="margin-top: 6px;">Log out from all accounts</button>
             </div>
         </div>
@@ -756,6 +772,35 @@
     </div>
 
 <script>
+    // ==== АНИМАЦИЯ СНЕГА ====
+    function createSnow() {
+        const container = document.getElementById('snow-container');
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        
+        const size = Math.random() * 5 + 2; // Размер от 2 до 7px
+        const left = Math.random() * 100; // Позиция по горизонтали
+        const duration = Math.random() * 4 + 4; // Скорость падения (от 4 до 8 сек)
+        const delay = Math.random() * 2; // Задержка
+
+        snowflake.style.width = `${size}px`;
+        snowflake.style.height = `${size}px`;
+        snowflake.style.left = `${left}vw`;
+        snowflake.style.animationDuration = `${duration}s`;
+        snowflake.style.animationDelay = `-${delay}s`; // Отрицательная задержка, чтобы снег уже падал при загрузке
+        snowflake.style.opacity = Math.random() * 0.8 + 0.2;
+
+        container.appendChild(snowflake);
+
+        // Удаляем снежинку после завершения анимации
+        setTimeout(() => {
+            snowflake.remove();
+        }, (duration + delay) * 1000);
+    }
+
+    // Создаем снежинки постоянно
+    setInterval(createSnow, 100);
+
     // ==== ДАННЫЕ ====
     const AVATARS = {
         'admin': `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#2c2f33"/><rect x="30" y="60" width="40" height="40" rx="8" fill="#ffffff"/><rect x="25" y="20" width="50" height="40" rx="10" fill="#ffffff"/><rect x="40" y="30" width="6" height="10" fill="#000000"/><rect x="54" y="30" width="6" height="10" fill="#000000"/><path d="M 40 45 Q 50 52 60 45" stroke="#000000" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
@@ -782,7 +827,13 @@
     // ==== ТЕМА ====
     const themeToggle = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') document.body.classList.add('dark-theme');
+    // По умолчанию ставим темную тему, как ты просил (ночной фон)
+    if (savedTheme === 'light') {
+        document.body.classList.remove('dark-theme');
+    } else {
+        document.body.classList.add('dark-theme');
+    }
+    
     themeToggle.addEventListener('click', () => {
         document.body.classList.toggle('dark-theme');
         localStorage.setItem('theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
